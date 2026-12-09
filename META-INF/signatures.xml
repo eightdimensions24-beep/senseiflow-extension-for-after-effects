@@ -1,0 +1,40 @@
+<signatures>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#" Id="PackageSignature">
+<SignedInfo>
+<CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
+<SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/>
+<Reference Type="http://www.w3.org/2000/09/xmldsig#Manifest" URI="#PackageContents">
+<Transforms>
+<Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
+</Transforms>
+<DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/>
+<DigestValue>J8xw0hW/Vxb4zhze9pQk+AKxia3cz9mJGXJJbLrfz8I=</DigestValue>
+</Reference>
+</SignedInfo>
+<SignatureValue Id="PackageSignatureValue">EqNj3VEwjsNZw3xvR2Vo4G0qBZ2jGW8gFfgxtEUD/jzwMQ0snPJ8d6MYt7/28Nvj
+GlYnA2soUBJYluyW4wEcNpKh9A7DaHL8aYXYHXMPk6rR2C0NV98WHTwNv2Zw0Utx
+tq1b5fccMyeEdQi8VJeYX6G9kYSyRBh/Ic83RuWU+GA=</SignatureValue>
+
+<KeyInfo>
+<X509Data>
+<X509Certificate>MIICEzCCAXwCCQCskPAFd1tCGzANBgkqhkiG9w0BAQsFADBOMQswCQYDVQQGEwJV
+UzELMAkGA1UECAwCQ0ExEzARBgNVBAoMClNlbnNlaUZsb3cxHTAbBgNVBAMMFFNl
+bnNlaUZsb3cgRXh0ZW5zaW9uMB4XDTI2MTExMDEzMjQwOFoXDTM2MTEwNzEzMjQw
+OFowTjELMAkGA1UEBhMCVVMxCzAJBgNVBAgMAkNBMRMwEQYDVQQKDApTZW5zZWlG
+bG93MR0wGwYDVQQDDBRTZW5zZWlGbG93IEV4dGVuc2lvbjCBnzANBgkqhkiG9w0B
+AQEFAAOBjQAwgYkCgYEA/KDtB3jiuTXgjODapxdF5IS0aBx2ySwJxwXD2DPC/Tun
+E5jARora5yZKZttTEFkGZQHuXCGnBfjng4ZQQdekQxVN795xSU5w/mn9bUgHB+i5
+6mWeJyNDOfORBJtJbxW+Io8ialTFmkNcC2+8P8HYz1PO2fir9aw0OqcanG9CVc0C
+AwEAATANBgkqhkiG9w0BAQsFAAOBgQAYAPc7wTB7iL/enPbPr3nygRKirVTzQwpq
+oeC4/JIPK6UnSkcazQhVjFVqfbm5wKE/UGagFQI23qzWnlKczA3bPOelB25jE0JV
+tz4MntEhKpneu2wbnI694yVXRjhsilT2JXiHJT1cEmJZgi1JpgHxkfOoTl55EO6t
+iNkJ5tDXZg==
+</X509Certificate>
+</X509Data>
+</KeyInfo>
+<Object>
+<Manifest Id="PackageContents">
+<Reference URI="mimetype"><DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><DigestValue>b07Onu9cTlGK1WpvgtFOlfk+Tl0HscuNIt6GZtesPX8=</DigestValue></Reference><Reference URI="client/index.html"><DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><DigestValue>g0rGra5kIHWfHMQTn4xC3zSqytksmzUBw9I5cbaMYQE=</DigestValue></Reference><Reference URI="CSXS/manifest.xml"><DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><DigestValue>KM0W8e/J3wRthlaDSROUiiRsWEbAtCu39ya1vV0OJjo=</DigestValue></Reference></Manifest>
+</Object>
+</Signature>
+</signatures>

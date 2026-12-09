@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest Version="7.0" ExtensionBundleId="com.senseitubeai.senseasyflow" ExtensionBundleVersion="1.0.0"
+  ExtensionBundleName="SenseiFlow 1.0 Free" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ExtensionList>
+    <Extension Id="com.senseitubeai.senseasyflow" Version="1.0.0" />
+  </ExtensionList>
+  <ExecutionEnvironment>
+    <HostList>
+      <Host Name="AEFT" Version="[24.0,99.9]" />
+    </HostList>
+    <LocaleList>
+      <Locale Code="All" />
+    </LocaleList>
+    <RequiredRuntimeList>
+      <RequiredRuntime Name="CSXS" Version="7.0" />
+    </RequiredRuntimeList>
+  </ExecutionEnvironment>
+  <DispatchInfoList>
+    <Extension Id="com.senseitubeai.senseasyflow">
+      <DispatchInfo>
+        <Resources>
+          <MainPath>./client/index.html</MainPath>
+          <ScriptPath>./host/host.jsx</ScriptPath>
+          <CEPEngine>
+            <CommandLine>
+              <Argument>--enable-nodejs</Argument>
+              <Argument>--disable-gpu-shader-disk-cache</Argument>
+              <Argument>--disk-cache-size=1048576</Argument>
+              <Argument>--media-cache-size=1048576</Argument>
+            </CommandLine>
+          </CEPEngine>
+        </Resources>
+        <Lifecycle>
+          <AutoVisible>true</AutoVisible>
+        </Lifecycle>
+        <UI>
+          <Type>Panel</Type>
+          <Menu>SenseiFlow 1.0 Free</Menu>
+          <Geometry>
+            <Size>
+              <Height>650</Height>
+              <Width>320</Width>
+            </Size>
+            <MinSize>
+              <Height>300</Height>
+              <Width>240</Width>
+            </MinSize>
+            <MaxSize>
+              <Height>1600</Height>
+              <Width>900</Width>
+            </MaxSize>
+          </Geometry>
+        </UI>
+      </DispatchInfo>
+    </Extension>
+  </DispatchInfoList>
+</ExtensionManifest>

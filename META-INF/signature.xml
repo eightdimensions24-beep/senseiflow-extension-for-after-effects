@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  =======================================================================
+  Adobe CEP Extension Packaging Signature Placeholder
+  Extension: SenseyFlow (com.senseitubeai.senseasyflow)
+  Company/Brand: SenseiTubeAI
+
+  NOTE:
+  This file serves as the structural placeholder for the META-INF package signature.
+  In accordance with Adobe CEP Extension specification:
+  - Cryptographic signatures are created during packaging via ZXPSignCmd or Adobe Exchange tooling.
+  - No fake cryptographic signature hashes are injected during the development phase.
+  - During development, set PlayerDebugMode in Windows Registry to load unsigned extensions:
+    [HKEY_CURRENT_USER\Software\Adobe\CSXS.11] "PlayerDebugMode"="1"
+    [HKEY_CURRENT_USER\Software\Adobe\CSXS.12] "PlayerDebugMode"="1"
+  =======================================================================
+-->
+<signatures xmlns="http://ns.adobe.com/cip/signature/2010">
+  <!-- Production signature will be injected by ZXPSignCmd during final ZXP build stage -->
+</signatures>

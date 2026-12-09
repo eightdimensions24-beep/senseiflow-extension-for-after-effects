@@ -1,0 +1,1615 @@
+/**
+ * SenseyFlow Layout Architecture — Compact Command-Center Edition
+ * v1.0 — Premium AE dockable panel CSS
+ * Color scheme: #08090D bg | #101218 surface | #151821 elevated
+ * #252933 border | #8B5CF6 accent | #A855F7 highlight
+ */
+
+/* ==========================================================================
+   BASE APPLICATION SHELL
+   ========================================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #08090D;
+}
+
+#app,
+.sf-app-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #08090D;
+    font-family: var(--sf-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif);
+    font-size: 11px;
+    color: #F4F4F5;
+}
+
+/* ==========================================================================
+   DEFENSIVE SVG CONSTRAINTS — icons never overflow
+   ========================================================================== */
+svg { box-sizing: border-box; flex-shrink: 0; }
+
+.sf-ic,
+.sf-btn-icon,
+svg.sf-btn-icon,
+button svg,
+.sf-btn svg,
+.sf-deck-btn svg,
+.sf-btn-primary svg {
+    width: 13px !important;
+    height: 13px !important;
+    min-width: 13px !important;
+    min-height: 13px !important;
+    max-width: 14px !important;
+    max-height: 14px !important;
+    flex-shrink: 0 !important;
+    vertical-align: middle;
+    display: inline-block;
+}
+
+.sf-brand-icon {
+    width: 16px !important; height: 16px !important;
+    min-width: 16px !important; max-width: 18px !important;
+    color: #8B5CF6;
+}
+
+
+
+.sf-win-btn svg, .sf-header-btn svg {
+    width: 13px !important; height: 13px !important;
+    min-width: 13px !important; max-width: 14px !important;
+}
+
+.sf-preset-icon,
+svg.sf-preset-icon {
+    width: 20px !important; height: 12px !important;
+    min-width: 18px !important; max-width: 24px !important;
+    flex-shrink: 0 !important;
+}
+
+/* ==========================================================================
+   PANEL HEADER (36px) — compact brand strip
+   ========================================================================== */
+.sf-panel-header {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 8px;
+    background: #10131A;
+    border-bottom: 1px solid #272B36;
+    flex-shrink: 0;
+    z-index: 50;
+    gap: 6px;
+}
+
+.sf-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.sf-brand-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #F4F4F5;
+    text-transform: uppercase;
+}
+
+.sf-pro-badge {
+    font-size: 8px;
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    line-height: 1;
+    box-shadow: 0 0 6px rgba(139,92,246,0.35);
+}
+
+.sf-version-badge {
+    font-size: 8px;
+    font-weight: 700;
+    color: #8B8F9A;
+    font-family: var(--sf-font-mono, monospace);
+}
+
+.sf-brand-author {
+    font-size: 8.5px;
+    color: #8B8F9A;
+    text-decoration: none;
+    transition: color 120ms ease;
+}
+.sf-brand-author:hover { color: #A855F7; }
+
+.sf-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+
+
+/* Header buttons */
+.sf-win-btn,
+.sf-header-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: #8B8F9A;
+    cursor: pointer;
+    transition: color 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+.sf-win-btn:hover,
+.sf-header-btn:hover {
+    color: #ffffff;
+    background: rgba(255,255,255,0.06);
+    border-color: #272B36;
+}
+
+/* ==========================================================================
+   TAB NAVIGATION (32px) — 5 Primary Tabs (TOOLS, MOTION, ARRANGE, PROJECT, MORE)
+   ========================================================================== */
+.sf-tab-nav,
+.sf-nav-pills {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    background: #0C0E14;
+    border-bottom: 1px solid #272B36;
+    padding: 0 4px;
+    flex-shrink: 0;
+    gap: 3px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sf-tab-btn,
+.sf-nav-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    height: 25px;
+    padding: 0 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.35px;
+    color: #8B8F9A;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    line-height: 1;
+    vertical-align: middle;
+    box-sizing: border-box;
+    transition: color 130ms cubic-bezier(0.16, 1, 0.3, 1), background 130ms cubic-bezier(0.16, 1, 0.3, 1), border-color 130ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 130ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sf-tab-btn:hover, .sf-nav-pill-btn:hover {
+    color: #F4F4F5;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+.sf-tab-btn.active, .sf-nav-pill-btn.active {
+    color: #ffffff;
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.28) 0%, rgba(109, 40, 217, 0.16) 100%);
+    border-color: rgba(139, 92, 246, 0.6);
+    box-shadow: 0 1px 4px rgba(139, 92, 246, 0.35);
+    position: relative;
+}
+
+.sf-tab-btn.active::after, .sf-nav-pill-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 18%;
+    right: 18%;
+    height: 2px;
+    background: #a78bfa;
+    border-radius: 2px 2px 0 0;
+    box-shadow: 0 0 6px #8b5cf6;
+}
+.sf-tab-btn svg, .sf-nav-pill-btn svg {
+    width: 11px !important; height: 11px !important;
+    min-width: 11px !important; max-width: 12px !important;
+    flex-shrink: 0 !important;
+    vertical-align: middle;
+}
+.sf-tab-btn span, .sf-nav-pill-btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* ==========================================================================
+   PERSISTENT QUICK ACCESS BAR (26px) — Instant one-click action deck
+   ========================================================================== */
+.sf-quick-access-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 26px;
+    background: #0B0D13;
+    border-bottom: 1px solid #1F232D;
+    padding: 0 4px;
+    gap: 3px;
+    flex-shrink: 0;
+    z-index: 40;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sf-qa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    height: 20px;
+    padding: 0 2px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.15px;
+    color: #9498A4;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid #232733;
+    border-radius: 3px;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    line-height: 1;
+    box-sizing: border-box;
+    transition: all 110ms ease;
+}
+
+.sf-qa-btn:hover {
+    color: #FFFFFF;
+    background: rgba(139, 92, 246, 0.16);
+    border-color: rgba(139, 92, 246, 0.45);
+}
+
+.sf-qa-btn:active {
+    background: rgba(139, 92, 246, 0.32);
+    transform: translateY(1px);
+}
+
+.sf-qa-btn svg {
+    width: 10px !important;
+    height: 10px !important;
+    min-width: 10px !important;
+    max-width: 11px !important;
+    flex-shrink: 0 !important;
+    color: #8B5CF6;
+    vertical-align: middle;
+}
+
+.sf-qa-btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   WORKSPACE — single scrolling container
+   ========================================================================== */
+.sf-workspace-layout {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+.sf-tool-rail { display: none !important; }
+
+.sf-main-workspace,
+.sf-panel-content {
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 5px 6px;
+    background: #08090D;
+    display: flex;
+    flex-direction: column;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox / modern CSS */
+    -ms-overflow-style: none; /* IE / Edge */
+}
+
+/* Hide visual scrollbar while keeping native mouse wheel, trackpad & keyboard scrolling fully functional */
+.sf-main-workspace::-webkit-scrollbar,
+.sf-panel-content::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* Secondary compact scroll areas also hide native scrollbars */
+.sf-snapshot-compact-list,
+.sf-diagnostic-output,
+#test-output {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.sf-snapshot-compact-list::-webkit-scrollbar,
+.sf-diagnostic-output::-webkit-scrollbar,
+#test-output::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* ==========================================================================
+   TAB PANES
+   ========================================================================== */
+.sf-tab-pane {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+.sf-tab-pane.active { display: flex; }
+
+/* ==========================================================================
+   TOOLS CATEGORY TABS (Second-Level Navigation & Panes)
+   ========================================================================== */
+.sf-cat-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 2px 0 5px 0;
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    flex-shrink: 0;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 3px;
+}
+
+.sf-cat-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 calc(20% - 4px);
+    min-width: 44px;
+    height: 22px;
+    padding: 0 4px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    color: #9499A8;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid #20242E;
+    border-radius: 3px;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    transition: all 120ms ease;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.sf-cat-btn:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(139, 92, 246, 0.4);
+}
+
+.sf-cat-btn.active {
+    color: #FFFFFF;
+    background: rgba(139, 92, 246, 0.25);
+    border-color: #8B5CF6;
+    box-shadow: 0 0 6px rgba(139, 92, 246, 0.35);
+}
+
+.sf-cat-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+}
+
+.sf-cat-pane {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+.sf-cat-pane.active {
+    display: flex;
+}
+
+.sf-cat-pane > .sf-section:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   STICKY SUB-NAVIGATION (section jump pills)
+   ========================================================================== */
+/* Scroll anchor offset */
+.sf-section-anchor {
+    display: block;
+    height: 0;
+    margin-top: -26px;
+    padding-top: 26px;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   SECTION CARDS (primary container unit)
+   ========================================================================== */
+.sf-section,
+.sf-tile,
+.sf-card,
+.sf-workspace-panel,
+.sf-command-grid,
+.sf-deck-zone,
+.sf-section-card {
+    background: #10131A;
+    border: 1px solid #272B36;
+    border-radius: 4px;
+    padding: 6px 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 5px;
+    width: 100%;
+    flex-shrink: 0;
+    transition: border-color 130ms ease;
+}
+.sf-section:last-child,
+.sf-tile:last-child,
+.sf-card:last-child,
+.sf-workspace-panel:last-child,
+.sf-command-grid:last-child,
+.sf-deck-zone:last-child,
+.sf-section-card:last-child {
+    margin-bottom: 0;
+}
+.sf-section:hover,
+.sf-tile:hover,
+.sf-card:hover,
+.sf-workspace-panel:hover,
+.sf-deck-zone:hover,
+.sf-section-card:hover {
+    border-color: rgba(139,92,246,0.3);
+}
+
+/* Sub-box (nested panel within section) */
+.sf-sub,
+.sf-sub-box {
+    background: #151923;
+    border: 1px solid #272B36;
+    border-radius: 4px;
+    padding: 4px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* ==========================================================================
+   SECTION HEADER (title bar inside a section)
+   ========================================================================== */
+.sf-sec-hdr,
+.sf-section-header {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #8E94A5;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+.sf-sec-hdr svg,
+.sf-section-header svg,
+.sf-section-title svg {
+    width: 11px !important; height: 11px !important;
+    min-width: 11px !important; max-width: 13px !important;
+    flex-shrink: 0;
+    color: #8B5CF6;
+}
+
+/* Legacy .sf-section-title compatibility */
+.sf-section-title {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #8E94A5;
+    letter-spacing: 0.5px;
+}
+/* ==========================================================================
+   BUTTONS — core button classes
+   ========================================================================== */
+.sf-btn,
+.sf-tile-btn,
+.sf-deck-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 6px;
+    background: #151923;
+    border: 1px solid #272B36;
+    border-radius: 4px;
+    color: #F4F4F5;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+    font-family: inherit;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+}
+.sf-btn:hover,
+.sf-tile-btn:hover,
+.sf-deck-btn:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(139,92,246,0.4);
+    color: #ffffff;
+    transform: none;
+}
+.sf-btn:active,
+.sf-tile-btn:active,
+.sf-deck-btn:active {
+    background: rgba(139,92,246,0.22);
+    border-color: #8B5CF6;
+    transform: none;
+}
+
+/* Primary (gradient) button */
+.sf-btn-primary,
+.sf-btn.sf-btn-primary,
+.sf-btn-action-primary {
+    background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+    border: 1px solid rgba(139,92,246,0.6);
+    color: #ffffff;
+    font-weight: 700;
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(139,92,246,0.25);
+}
+.sf-btn-primary:hover,
+.sf-btn-action-primary:hover {
+    background: linear-gradient(135deg, #9D72FF 0%, #8B5CF6 100%);
+    box-shadow: 0 2px 6px rgba(139,92,246,0.35);
+    border-color: #A855F7;
+    transform: none;
+    color: #ffffff;
+}
+
+/* Alt primary (darker gradient) */
+.sf-btn-alt {
+    background: linear-gradient(135deg, #7C3AED 0%, #6366F1 100%) !important;
+}
+
+/* Accent (purple tint) */
+.sf-btn-accent,
+.sf-deck-btn.sf-btn-purple-accent,
+.sf-btn-purple-accent {
+    background: rgba(139,92,246,0.16);
+    border-color: rgba(139,92,246,0.45);
+    color: #ffffff;
+    border-radius: 4px;
+}
+.sf-btn-accent:hover,
+.sf-deck-btn.sf-btn-purple-accent:hover,
+.sf-btn-purple-accent:hover {
+    background: rgba(139,92,246,0.28);
+    border-color: #8B5CF6;
+    color: #ffffff;
+    transform: none;
+    box-shadow: 0 0 6px rgba(139,92,246,0.25);
+}
+
+/* Danger (red) */
+.sf-btn-danger {
+    color: #FCA5A5;
+    border-color: rgba(239,68,68,0.4);
+    border-radius: 4px;
+}
+.sf-btn-danger:hover {
+    color: #ffffff;
+    background: rgba(239,68,68,0.2);
+    border-color: rgba(239,68,68,0.6);
+    transform: none;
+}
+
+/* XS small button */
+.sf-btn-xs,
+.sf-btn-compact {
+    height: 22px;
+    font-size: 10px;
+    padding: 0 6px;
+    border-radius: 3px;
+}
+
+/* Icon-only button (no text label) */
+.sf-btn-icon-only {
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+}
+
+/* Next / Prev Layer & CTI navigation buttons */
+.sf-btn-next-layer,
+#btn-next-layer,
+#btn-prev-layer {
+    height: 25px !important;
+    font-weight: 800 !important;
+    font-size: 10px !important;
+    background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid #A855F7 !important;
+    border-radius: 4px !important;
+    box-shadow: 0 1px 3px rgba(139,92,246,0.25) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    cursor: pointer !important;
+    transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease !important;
+    white-space: nowrap !important;
+    padding: 0 7px !important;
+    min-width: 0 !important;
+}
+.sf-btn-next-layer:hover,
+#btn-next-layer:hover,
+#btn-prev-layer:hover {
+    background: linear-gradient(135deg, #9D72FF 0%, #7C3AED 100%) !important;
+    box-shadow: 0 2px 6px rgba(139,92,246,0.35) !important;
+    transform: none !important;
+}
+
+#btn-cti-in,
+#btn-cti-mid,
+#btn-cti-out {
+    height: 25px !important;
+    font-weight: 800 !important;
+    font-size: 10px !important;
+    letter-spacing: 0.5px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    color: #E4E4E7;
+    padding: 0 6px;
+    min-width: 0;
+}
+#btn-cti-in:hover,
+#btn-cti-mid:hover,
+#btn-cti-out:hover {
+    background: rgba(139,92,246,0.22);
+    border-color: #8B5CF6;
+    color: #ffffff;
+    transform: none;
+}
+
+/* Purge danger button */
+.sf-btn-purge-danger,
+.sf-btn-purge-all {
+    height: 28px;
+    width: 100%;
+    background: linear-gradient(135deg, rgba(239,68,68,0.25) 0%, rgba(139,92,246,0.25) 100%);
+    border: 1px solid rgba(239,68,68,0.55);
+    color: #FCA5A5;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(239,68,68,0.15);
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.sf-btn-purge-danger:hover,
+.sf-btn-purge-all:hover {
+    background: linear-gradient(135deg, rgba(239,68,68,0.4) 0%, rgba(139,92,246,0.4) 100%);
+    border-color: #EF4444;
+    color: #ffffff;
+    transform: none;
+}
+.sf-btn-purge-danger svg,
+.sf-btn-purge-all svg {
+    width: 13px !important; height: 13px !important;
+    min-width: 13px !important; max-width: 14px !important;
+    flex-shrink: 0;
+}
+
+/* Vertical apply button (for graph) */
+.sf-btn-vertical-apply {
+    width: 32px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+    border: 1px solid rgba(139,92,246,0.5);
+    border-radius: 4px;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 9px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(139,92,246,0.25);
+    transition: background 120ms ease, box-shadow 120ms ease;
+}
+.sf-btn-vertical-apply:hover {
+    background: linear-gradient(135deg, #9D72FF 0%, #8B5CF6 100%);
+    box-shadow: 0 4px 14px rgba(139,92,246,0.4);
+}
+
+/* ==========================================================================
+   GRID LAYOUTS — compact button grids
+   ========================================================================== */
+.sf-btn-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+}
+.sf-btn-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+}
+.sf-btn-grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+}
+.sf-btn-grid-6 {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+}
+.sf-btn-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+}
+
+/* Responsive adaptive grids */
+.sf-btn-grid-auto {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 5px;
+    width: 100%;
+}
+
+/* 2-column side-by-side layout */
+.sf-2col-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+}
+.sf-2col-grid .sf-btn-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+}
+.sf-2col-grid .sf-btn-grid-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+}
+@media (max-width: 320px) {
+    .sf-2col-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   FORM CONTROLS — inputs, selects, checkboxes
+   ========================================================================== */
+.sf-inp,
+.sf-deck-input,
+.sf-sketch-input,
+.sf-sketch-input-num {
+    height: 23px;
+    background: #0A0C11;
+    border: 1px solid #272B36;
+    border-radius: 3px;
+    color: #F4F4F5;
+    font-family: inherit;
+    font-size: 10.5px;
+    padding: 0 6px;
+    outline: none;
+    transition: border-color 110ms ease, box-shadow 110ms ease;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.sf-inp:focus,
+.sf-deck-input:focus,
+.sf-sketch-input:focus {
+    border-color: #8B5CF6;
+    box-shadow: 0 0 0 1px rgba(139,92,246,0.3);
+}
+.sf-inp-center { text-align: center; }
+
+.sf-sel,
+.sf-select,
+.sf-sketch-select {
+    height: 23px;
+    background: #0A0C11;
+    border: 1px solid #272B36;
+    border-radius: 3px;
+    color: #F4F4F5;
+    font-family: inherit;
+    font-size: 10.5px;
+    padding: 0 5px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 110ms ease;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+.sf-sel:focus, .sf-sketch-select:focus {
+    border-color: #8B5CF6;
+}
+
+.sf-check,
+.sf-checkbox-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    color: #A1A1AA;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+.sf-check input[type="checkbox"],
+.sf-checkbox-item input[type="checkbox"] {
+    width: 12px;
+    height: 12px;
+    cursor: pointer;
+    accent-color: #8B5CF6;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+/* Color picker swatch */
+.sf-color-pick {
+    width: 20px;
+    height: 20px;
+    padding: 1px;
+    border: 1px solid #252933;
+    border-radius: 4px;
+    cursor: pointer;
+    background: transparent;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   UTILITY CLASSES
+   ========================================================================== */
+.sf-lbl,
+.sf-mini-lbl {
+    font-size: 9px;
+    font-weight: 700;
+    color: #71717A;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.sf-row-inline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sf-row-inline .sf-btn {
+    height: 24px;
+    font-size: 10.5px;
+    padding: 0 6px;
+    box-sizing: border-box;
+}
+
+.sf-row-inline .sf-inp,
+.sf-row-inline .sf-sel {
+    height: 24px;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   ANCHOR MATRIX (3×3 grid for anchor point selection)
+   ========================================================================== */
+.sf-anchor-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, 21px);
+    grid-template-rows: repeat(3, 21px);
+    gap: 3px;
+    background: #0A0C11;
+    padding: 3px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.08);
+    flex-shrink: 0;
+}
+
+.sf-anchor-btn {
+    width: 21px;
+    height: 21px;
+    background: #151824;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: all 110ms ease;
+}
+.sf-anchor-btn:hover {
+    background: #202436;
+    border-color: rgba(255,255,255,0.2);
+}
+.sf-anchor-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #6E7587;
+    transition: all 110ms ease;
+}
+.sf-anchor-btn:hover .sf-anchor-dot { background: #ffffff; box-shadow: 0 0 5px #ffffff; }
+.sf-anchor-btn.active .sf-anchor-dot,
+.sf-anchor-btn[data-point="center"] .sf-anchor-dot {
+    background: #8B5CF6;
+    box-shadow: 0 0 5px rgba(139,92,246,0.8);
+}
+.sf-anchor-btn.active { background: rgba(139,92,246,0.2); border-color: rgba(139,92,246,0.5); }
+
+/* Transform deck (Anchor | Align side by side) */
+.sf-transform-deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 6px;
+    align-items: stretch;
+}
+@media (max-width: 310px) {
+    .sf-transform-deck { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   TOGGLE BUTTON GROUP (Comp/Sel, Word/Letter)
+   ========================================================================== */
+.sf-toggle-row {
+    display: inline-flex;
+    background: #0A0C11;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 2px;
+    gap: 2px;
+}
+.sf-toggle-btn {
+    background: transparent;
+    border: none;
+    border-radius: 3px;
+    color: #8E94A5;
+    font-family: inherit;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: all 110ms ease;
+}
+.sf-toggle-btn:hover { color: #ffffff; }
+.sf-toggle-btn.active {
+    background: rgba(139,92,246,0.25);
+    color: #ffffff;
+    border: 1px solid rgba(139,92,246,0.5);
+}
+
+/* Deck toggle aliases (from original) */
+.sf-deck-toggle-row { display: inline-flex; background: #0A0C11; border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; padding: 2px; gap: 2px; }
+.sf-deck-toggle-btn { background: transparent; border: none; border-radius: 3px; color: #8E94A5; font-size: 9.5px; font-weight: 700; padding: 2px 7px; cursor: pointer; display: inline-flex; align-items: center; transition: all 110ms ease; }
+.sf-deck-toggle-btn:hover { color: #ffffff; }
+.sf-deck-toggle-btn.active { background: rgba(139,92,246,0.25); color: #ffffff; border: 1px solid rgba(139,92,246,0.5); }
+
+/* ==========================================================================
+   TIMELINE COMMAND GRID
+   ========================================================================== */
+.sf-timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 4px;
+    width: 100%;
+}
+
+/* ==========================================================================
+   SPLIT MODE GROUP (Word / Letter toggle)
+   ========================================================================== */
+.sf-split-mode-group {
+    display: inline-flex;
+    background: #0A0C11;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 2px;
+    gap: 2px;
+}
+.sf-split-mode-btn {
+    background: transparent;
+    border: none;
+    border-radius: 3px;
+    color: #A1A1AA;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    cursor: pointer;
+    transition: all 110ms ease;
+}
+.sf-split-mode-btn:hover { color: #ffffff; }
+.sf-split-mode-btn.active { background: #8B5CF6; color: #ffffff; }
+
+/* ==========================================================================
+   VALUE GRAPH EDITOR (bezier canvas) — 1:1 Responsive Square Aspect Ratio
+   ========================================================================== */
+.sf-graph-live-container {
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    margin-bottom: 6px;
+}
+.sf-graph-canvas-frame {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    max-width: 220px;
+    max-height: 220px;
+    min-width: 140px;
+    min-height: 140px;
+    background: #07080B;
+    border: 1px solid #272B36;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    cursor: crosshair;
+    flex: 1;
+}
+.sf-graph-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ==========================================================================
+   EASE BIAS SLIDER
+   ========================================================================== */
+.sf-ease-bias-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 5px 8px;
+    background: rgba(139,92,246,0.04);
+    border: 1px solid rgba(139,92,246,0.18);
+    border-radius: 5px;
+    margin-top: 5px;
+}
+.sf-ease-bias-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.sf-ease-bias-lbl { color: #A1A1AA; }
+.sf-ease-bias-val {
+    font-family: var(--sf-font-mono, monospace);
+    font-size: 11px;
+    font-weight: 800;
+    color: #A855F7;
+    background: rgba(139,92,246,0.15);
+    padding: 0px 5px;
+    border-radius: 3px;
+    border: 1px solid rgba(139,92,246,0.3);
+}
+.sf-bias-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: #181B24;
+    outline: none;
+    border: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer;
+}
+.sf-bias-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #8B5CF6;
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(139,92,246,0.5);
+    border: 2px solid #ffffff;
+    transition: transform 110ms ease;
+}
+.sf-bias-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+/* ==========================================================================
+   EASING PRESETS GRID
+   ========================================================================== */
+.sf-preset-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+}
+.sf-preset-card,
+.sf-curve-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid #252933;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 120ms ease;
+    min-height: 32px;
+    color: #A1A1AA;
+}
+.sf-preset-card:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(139,92,246,0.4);
+    color: #ffffff;
+    transform: none;
+}
+.sf-preset-card.active {
+    background: rgba(139,92,246,0.18);
+    border-color: #8B5CF6;
+    color: #ffffff;
+}
+.sf-preset-name {
+    font-size: 8.5px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    color: inherit;
+}
+
+/* ==========================================================================
+   INERTIAL BOUNCE ENGINE
+   ========================================================================== */
+.sf-bounce-pill-row {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+}
+.sf-sketch-btn,
+.sf-bounce-pill-row button {
+    flex: 1;
+    height: 23px;
+    font-size: 9.5px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid #252933;
+    border-radius: 3px;
+    color: #A1A1AA;
+    cursor: pointer;
+    transition: all 110ms ease;
+    font-family: inherit;
+}
+.sf-sketch-btn:hover, .sf-bounce-pill-row button:hover {
+    color: #ffffff;
+    border-color: rgba(139,92,246,0.4);
+}
+.sf-sketch-btn.active,
+.sf-bounce-pill-row button.active {
+    background: rgba(139,92,246,0.25);
+    border-color: #8B5CF6;
+    color: #ffffff;
+}
+
+/* Slider rows */
+.sf-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    margin: 2px 0;
+}
+.sf-slider-lbl {
+    width: 34px;
+    font-size: 9px;
+    color: #A1A1AA;
+    text-transform: uppercase;
+    font-weight: 700;
+    flex-shrink: 0;
+    letter-spacing: 0.3px;
+}
+.sf-slider-val {
+    font-family: var(--sf-font-mono, monospace);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #A855F7;
+    width: 28px;
+    text-align: right;
+    flex-shrink: 0;
+    background: rgba(139,92,246,0.1);
+    padding: 1px 3px;
+    border-radius: 3px;
+}
+.sf-sketch-slider {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: #181B24;
+    outline: none;
+    border: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer;
+}
+.sf-sketch-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: #8B5CF6;
+    cursor: pointer;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 4px rgba(139,92,246,0.4);
+}
+
+/* ==========================================================================
+   GRAPH INFO TEXT
+   ========================================================================== */
+.sf-graph-info { font-size: 9.5px; color: #8B5CF6; font-family: var(--sf-font-mono, monospace); font-weight: 700; }
+
+/* ==========================================================================
+   PROJECT STATISTICS MATRIX
+   ========================================================================== */
+.sf-stats-matrix {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+    gap: 4px;
+    width: 100%;
+}
+.sf-stat-box {
+    background: #13161F;
+    border: 1px solid #252933;
+    border-radius: 4px;
+    padding: 4px 2px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    transition: border-color 110ms ease;
+}
+.sf-stat-box:hover { border-color: rgba(139,92,246,0.3); }
+.sf-stat-num {
+    font-family: var(--sf-font-mono, monospace);
+    font-size: 11px;
+    font-weight: 800;
+    color: #F4F4F5;
+    line-height: 1.1;
+}
+.sf-stat-lbl {
+    font-size: 7.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #71717A;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   BIN ORGANIZER CHECKBOXES
+   ========================================================================== */
+.sf-organize-checks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px 6px;
+    font-size: 9.5px;
+    padding: 3px 0;
+}
+.sf-organize-checks .sf-check,
+.sf-organize-checks .sf-checkbox-item {
+    font-size: 9px;
+}
+
+/* ==========================================================================
+   SNAPSHOT COMPACT LIST
+   ========================================================================== */
+.sf-snapshot-compact-list {
+    max-height: 60px;
+    overflow-y: auto;
+    background: #0A0C11;
+    border: 1px solid #252933;
+    border-radius: 4px;
+    padding: 4px;
+    font-size: 10px;
+    color: #A1A1AA;
+}
+
+/* ==========================================================================
+   DIAGNOSTIC OUTPUT
+   ========================================================================== */
+.sf-diagnostic-output {
+    font-family: var(--sf-font-mono, monospace);
+    font-size: 10px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #A1A1AA;
+    background: #0A0C11;
+    border: 1px solid #252933;
+    border-radius: 4px;
+    padding: 4px 6px;
+    margin: 0;
+    overflow-y: auto;
+    max-height: 80px;
+}
+
+/* ==========================================================================
+   STICKY TIMELINE / CTI NAVIGATION BAR (Fixed Workflow Strip)
+   ========================================================================== */
+.sf-sticky-cti-bar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    align-items: center;
+    height: 34px;
+    min-height: 34px;
+    max-height: 34px;
+    padding: 0 8px;
+    background: #0E1015;
+    border-top: 1px solid #252933;
+    flex-shrink: 0;
+    z-index: 40;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.sf-sticky-cti-bar .sf-btn,
+.sf-sticky-cti-bar .sf-cti-btn {
+    height: 24px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    padding: 0 4px !important;
+    border-radius: 3px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.sf-sticky-cti-bar #btn-prev-layer,
+.sf-sticky-cti-bar #btn-next-layer {
+    height: 24px !important;
+    padding: 0 5px !important;
+    font-size: 9.5px !important;
+    font-weight: 800 !important;
+    gap: 2px !important;
+}
+
+.sf-sticky-cti-bar #btn-prev-layer svg,
+.sf-sticky-cti-bar #btn-next-layer svg {
+    width: 11px !important;
+    height: 11px !important;
+    min-width: 11px !important;
+    max-width: 11px !important;
+}
+
+/* ==========================================================================
+   FOOTER STATUS BAR (20px) — ultra-compact
+   ========================================================================== */
+.sf-panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 20px;
+    padding: 0 8px;
+    background: #08090D;
+    border-top: 1px solid #1C202A;
+    flex-shrink: 0;
+    font-size: 9.5px;
+    color: #8B8F9A;
+    z-index: 30;
+}
+.sf-footer-status { display: flex; align-items: center; gap: 5px; }
+.sf-status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #10B981;
+    box-shadow: 0 0 5px rgba(16,185,129,0.5);
+}
+.sf-status-dot.error { background: #EF4444; box-shadow: 0 0 5px rgba(239,68,68,0.4); }
+
+/* ==========================================================================
+   MODALS
+   ========================================================================== */
+.sf-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(2px);
+}
+.sf-modal-card {
+    background: #111419;
+    border: 1px solid #8B5CF6;
+    border-radius: 8px;
+    padding: 14px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8), 0 0 20px rgba(139,92,246,0.2);
+    animation: sfFadeIn 140ms cubic-bezier(0.16,1,0.3,1);
+    min-width: 240px;
+}
+.sf-modal-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #F4F4F5;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.sf-modal-desc {
+    font-size: 11px;
+    color: #A1A1AA;
+    line-height: 1.5;
+}
+.sf-btn-group { display: flex; gap: 5px; align-items: center; }
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@keyframes sfFadeIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.sf-tab-pane.active { animation: sfFadeIn 130ms cubic-bezier(0.16,1,0.3,1); }
+
+/* ==========================================================================
+   TOOLTIP PORTAL
+   ========================================================================== */
+#sf-tooltip-portal { position: fixed; z-index: 9999; pointer-events: none; }
+
+/* ==========================================================================
+   TOAST NOTIFICATIONS (DEDICATED IN-FLOW ABOVE FOOTER)
+   ========================================================================== */
+#notification-center {
+    position: relative;
+    width: 100%;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    padding: 0 8px;
+    background: transparent;
+    z-index: 50;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 420px) {
+    .sf-btn-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sf-btn-grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 320px) {
+    .sf-btn-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sf-btn-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sf-btn-grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sf-btn-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sf-2col-grid { grid-template-columns: 1fr; }
+    .sf-row-inline { flex-wrap: wrap; }
+}
+
+@media (max-width: 270px) {
+    .sf-brand-author { display: none; }
+    .sf-version-badge { display: none; }
+    .sf-tab-btn span { display: none; }
+    .sf-preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sf-btn-grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sf-btn-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sf-btn-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sf-btn-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ==========================================================================
+   LEGACY CLASS ALIASES (backward compat with JS/test references)
+   ========================================================================== */
+
+/* card IDs and blank aliases */
+#card-anchor-precomp,
+#card-quick-layers,
+#card-precomp-tools,
+#card-timeline-tools,
+#sec-tools-timeline,
+#sec-tools-precomp,
+#sec-tools-keys,
+#sec-tools-actions {
+    display: none; /* These are empty anchor IDs, not visible elements */
+}
+
+/* sf-create-ribbon (legacy) */
+.sf-create-ribbon {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+}
+
+/* sf-command-grid, sf-workspace-panel are aliased with .sf-section */
+
+/* Make invisible anchor divs truly invisible */
+#edit-transform[style],
+#edit-layers[style],
+#edit-precomp[style],
+#edit-timeline[style],
+#anim-keyframes[style],
+#anim-animation[style],
+#proj-organize[style],
+#proj-colors[style],
+#proj-backup[style],
+#tab-main[style],
+#tab-easing[style],
+#tab-animation[style] {
+    display: none !important;
+}

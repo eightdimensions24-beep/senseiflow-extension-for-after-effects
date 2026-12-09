@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*.log
+node_modules/
+.vscode/
+dist/
+release/
+package/
+*.zxp

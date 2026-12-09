@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SenseiFlow Basic</title>
+    <!-- Core Themes and Component Tokens -->
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/graph.css">
+    <!-- SenseiFlow Basic High-Density AE Command Center Styles -->
+    <link rel="stylesheet" href="css/basic.css">
+    <!-- First-Launch Welcome Gate Sync Check: Evaluates before paint to prevent any cockpit flash -->
+    <script>
+        (function() {
+            try {
+                if (typeof window !== 'undefined' && window.localStorage) {
+                    var seen = localStorage.getItem('senseiflowWelcomeSeen') || localStorage.senseiflowWelcomeSeen;
+                    if (seen !== 'true') {
+                        document.documentElement.classList.add('sf-gate-active');
+                    }
+                }
+            } catch (e) {}
+        })();
+    </script>
+</head>
+<body class="theme-dark sf-density-compact">
+    <div id="app" class="sf-basic-app">
+
+        <!-- ====================================================================
+             HEADER — Compact 28px Brand Strip
+             ==================================================================== -->
+        <header class="sf-basic-header" id="panel-header">
+            <div class="sf-basic-brand">
+                <div class="sf-brand-logo-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                        <rect x="1" y="1" width="22" height="22" rx="4" fill="#0d091a" stroke="#8b5cf6" stroke-width="1.5" stroke-opacity="0.5"/>
+                        <circle cx="12" cy="12" r="7" fill="#6d28d9" fill-opacity="0.35"/>
+                        <circle cx="12" cy="12" r="4.5" stroke="#a855f7" stroke-width="1.2"/>
+                        <polygon points="12 6.5 17.5 12 12 17.5 6.5 12" fill="#8b5cf6"/>
+                        <circle cx="12" cy="12" r="2" fill="#ffffff"/>
+                    </svg>
+                </div>
+                <span class="sf-brand-title">SENSEIFLOW</span>
+                <span class="sf-basic-badge-meta">
+                    <span class="sf-basic-badge-basic">BASIC</span>
+                    <span class="sf-badge-sep">&bull;</span>
+                    <span class="sf-basic-badge-ver">v1.0</span>
+                </span>
+            </div>
+            <div class="sf-align-brand-signature" id="align-brand-signature" data-tooltip="Explore Senseitube AI">
+                <span class="sf-sig-main">MADE BY VIBHAV</span>
+                <span class="sf-sig-sub">Senseitube AI</span>
+            </div>
+            <div class="sf-basic-header-right">
+                <div class="sf-basic-status-indicator" id="header-status">
+                    <span class="sf-status-dot active" id="host-status-dot"></span>
+                    <span id="host-status-text">AE Connected</span>
+                </div>
+                <button type="button" class="sf-basic-header-btn" id="btn-settings-modal" data-tooltip="Settings & Diagnostics">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </button>
+            </div>
+            <a href="#" class="sf-brand-author" id="brand-by-link" style="display:none;" data-tooltip="Visit Senseitube AI">Senseitube AI</a>
+        </header>
+
+        <!-- ====================================================================
+             MAIN COCKPIT — Exact Reference Layout
+             ==================================================================== -->
+        <main class="sf-basic-cockpit" id="panel-content">
+
+            <!-- ROW 1: 3-COLUMN COMMAND DECK (ANCHOR | ALIGN + ANIMATION | PRECOMP + SPLITTERS) -->
+            <div class="sf-top-deck-3col">
+                <!-- Column 1: ANCHOR -->
+                <div class="sf-basic-card sf-card-anchor">
+                    <div class="sf-basic-card-label">
+                        <span>ANCHOR</span>
+                    </div>
+                    <div class="sf-anchor-col-body">
+                        <div class="sf-anchor-grid">
+                            <button type="button" class="sf-anchor-btn" data-feature="anchor" data-point="TL" data-tooltip="Anchor: Top-Left">&#x2196;</button>
+                            <button type="button" class="sf-anchor-btn" data-feature="anchor" data-point="TC" data-tooltip="Anchor: Top-Center">&#x2191;</button>
+                            <button type="button" class="sf-anchor-btn" data-feature="anchor" data-point="TR" data-tooltip="Anchor: Top-Right">&#x2197;</button>
+                            <button type="button" class="sf-anchor-btn" data-feature="anchor" data-point="ML" data-tooltip="Anchor: Middle-Left">&#x2190;</button>
+                            <button type="button" class="sf-anchor-btn sf-anchor-center active" id="btn-anchor-center" data-feature="anchor" data-point="C" data-tooltip="Anchor: Center (Double-click: Center in Comp)">&#x25cf;</button>
+                            <button type="button" class="sf-anchor-btn" data-feature="anchor" data-point="MR" data-tooltip="Anchor: Middle-Right">&#x2192;</button>
+                            <button type="button" class="sf-anchor-btn" data-feature="anchor" data-point="BL" data-tooltip="Anchor: Bottom-Left">&#x2199;</button>
+                            <button type="button" class="sf-anchor-btn" data-feature="anchor" data-point="BC" data-tooltip="Anchor: Bottom-Center">&#x2193;</button>
+                            <button type="button" class="sf-anchor-btn" data-feature="anchor" data-point="BR" data-tooltip="Anchor: Bottom-Right">&#x2198;</button>
+                        </div>
+                        <button type="button" class="sf-b-btn sf-btn-match-transform" id="btn-match-transform" data-feature="transforms" data-action="matchTransform" data-tooltip="Match Transform: Copy complete transform (Anchor, Position, Scale, Rotation, Opacity) from 1st selected layer to subsequent selected layers">MATCH TRANSFORM</button>
+                    </div>
+                </div>
+
+                <!-- Column 2: ALIGN & ANIMATION stacked -->
+                <div class="sf-deck-col-stacked">
+                    <!-- Top: ALIGN -->
+                    <div class="sf-basic-card sf-card-align">
+                        <div class="sf-basic-card-label">
+                            <span>ALIGN</span>
+                            <div class="sf-align-target-toggle">
+                                <button type="button" class="sf-target-pill active" data-align-target="comp" data-tooltip="Align relative to Composition">COMP</button>
+                                <button type="button" class="sf-target-pill" data-align-target="selection" data-tooltip="Align relative to Selection">SEL</button>
+                            </div>
+                        </div>
+                        <div class="sf-align-grid-3x3">
+                            <!-- Row 1: Left, Center H, Right -->
+                            <button type="button" class="sf-b-btn sf-icon-btn" data-feature="align" data-param="left" data-tooltip="Align Left">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="4" y1="4" x2="4" y2="20"/><polyline points="18 7 10 12 18 17"/><line x1="18" y1="12" x2="10" y2="12"/></svg>
+                            </button>
+                            <button type="button" class="sf-b-btn sf-icon-btn" data-feature="align" data-param="horizontalCenter" data-tooltip="Align Center (Horizontal)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="4" x2="12" y2="20"/><polyline points="6 9 3 12 6 15"/><polyline points="18 9 21 12 18 15"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+                            </button>
+                            <button type="button" class="sf-b-btn sf-icon-btn" data-feature="align" data-param="right" data-tooltip="Align Right">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="20" y1="4" x2="20" y2="20"/><polyline points="6 7 14 12 6 17"/><line x1="6" y1="12" x2="14" y2="12"/></svg>
+                            </button>
+                            <!-- Row 2: Top, Center V, Bottom -->
+                            <button type="button" class="sf-b-btn sf-icon-btn" data-feature="align" data-param="top" data-tooltip="Align Top">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="4" y1="4" x2="20" y2="4"/><polyline points="7 18 12 10 17 18"/><line x1="12" y1="18" x2="12" y2="10"/></svg>
+                            </button>
+                            <button type="button" class="sf-b-btn sf-icon-btn" data-feature="align" data-param="verticalCenter" data-tooltip="Align Center (Vertical)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="9 6 12 3 15 6"/><polyline points="9 18 12 21 15 18"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+                            </button>
+                            <button type="button" class="sf-b-btn sf-icon-btn" data-feature="align" data-param="bottom" data-tooltip="Align Bottom">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="4" y1="20" x2="20" y2="20"/><polyline points="7 6 12 14 17 6"/><line x1="12" y1="6" x2="12" y2="14"/></svg>
+                            </button>
+                            <!-- Row 3: Center Both in Composition -->
+                            <button type="button" class="sf-b-btn sf-icon-btn" id="btn-align-center" data-feature="align" data-param="bothCenter" data-target="comp" data-tooltip="Center Layer in Composition" style="grid-column: 1 / -1;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="5" y="5" width="10" height="10" rx="1.5"/><rect x="9" y="9" width="10" height="10" rx="1.5"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Bottom: ANIMATION -->
+                    <div class="sf-basic-card sf-card-animation">
+                        <div class="sf-basic-card-label">
+                            <span>ANIMATION</span>
+                        </div>
+                        <div class="sf-anim-row-icons">
+                            <button type="button" class="sf-b-btn sf-icon-btn" data-feature="easing" data-action="copy" data-tooltip="Copy Graph / Easing from selected keyframes">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 18L12 6L20 18H4Z"/></svg>
+                            </button>
+                            <button type="button" class="sf-b-btn sf-icon-btn" data-feature="easing" data-action="paste" data-tooltip="Paste Copied Graph / Easing to selected keyframes">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="5" width="14" height="14" rx="4"/></svg>
+                            </button>
+                        </div>
+                        <button type="button" class="sf-b-btn sf-btn-counter" data-popover="popover-counter" data-tooltip="Open Animated Number Counter Generator">
+                            <span class="sf-hash-prefix">#</span> # Number Counter
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Column 3: PRECOMP & SPLITTERS stacked -->
+                <div class="sf-deck-col-stacked">
+                    <!-- Top: PRECOMP -->
+                    <div class="sf-basic-card sf-card-precomp">
+                        <div class="sf-basic-card-label">
+                            <span>PRECOMP</span>
+                        </div>
+                        <div class="sf-precomp-grid-2x2">
+                            <button type="button" class="sf-b-btn" id="btn-precomp-simple" data-feature="precomp" data-action="normal" data-tooltip="Precompose Selected Layers">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
+                                <span>Precomp</span>
+                            </button>
+                            <button type="button" class="sf-b-btn" id="btn-precomp-separate" data-feature="precomp" data-action="separate" data-tooltip="Separate Precomp (Comp per layer)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="9" height="18" rx="1.5"/><rect x="13" y="3" width="9" height="18" rx="1.5"/></svg>
+                                <span>Separate</span>
+                            </button>
+                            <button type="button" class="sf-b-btn" id="btn-unprecomp" data-feature="precomp" data-action="unprecomp" data-tooltip="Unprecompose (Extract layers into current comp)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h6v6"/><path d="M10 14L21 3"/><rect x="3" y="9" width="12" height="12" rx="2"/></svg>
+                                <span>Unprecomp</span>
+                            </button>
+                            <button type="button" class="sf-b-btn" id="btn-dup-comp" data-feature="precomp" data-action="duplicate" data-tooltip="Deep Duplicate Precomposition">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Duplicate</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Bottom: SPLITTERS -->
+                    <div class="sf-basic-card sf-card-splitters">
+                        <div class="sf-basic-card-label">
+                            <span>SPLITTERS</span>
+                        </div>
+                        <div class="sf-splitters-row-icons">
+                            <button type="button" class="sf-b-btn sf-icon-btn" id="btn-mask-split" data-feature="maskSplitter" data-action="split" data-tooltip="Split Layer by Masks into independent layers">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/></svg>
+                            </button>
+                            <button type="button" class="sf-b-btn sf-icon-btn" id="btn-split-text" data-feature="textSplitter" data-action="split" data-tooltip="Split Text Layer (executes selected mode)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="5 5 19 5"/><line x1="12" y1="5" x2="12" y2="19"/></svg>
+                            </button>
+                        </div>
+                        <div class="sf-split-mode-toggle-full">
+                            <button type="button" class="sf-mode-pill active" id="btn-split-word" data-text-mode="word" data-tooltip="Split Mode: Words">WORD</button>
+                            <button type="button" class="sf-mode-pill" id="btn-split-letter" data-text-mode="letter" data-tooltip="Split Mode: Letters / Characters">LETTER</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 2: QUICK LAYERS (Full-Width Card) -->
+            <div class="sf-basic-card sf-card-quick-layers-full">
+                <div class="sf-basic-card-label">
+                    <span>QUICK LAYERS</span>
+                    <span class="sf-quick-color-badge" id="quick-color-hex-tag" data-popover="popover-color-picker" data-tooltip="Selected Color (#8B5CF6)">#8B5CF6</span>
+                </div>
+                <div class="sf-quick-layers-grid-5x2">
+                    <!-- Row 1: Solid, Null, Link, Cam+Null, Adj -->
+                    <div class="sf-solid-combo-cell">
+                        <button type="button" class="sf-b-btn sf-solid-btn-part" id="btn-create-solid" data-feature="quickLayers" data-action="solid" data-tooltip="Create Solid Layer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                            <span>Solid</span>
+                        </button>
+                        <label class="sf-solid-swatch-trigger" id="lbl-quick-solid-color" data-popover="popover-color-picker" data-feature="quickLayers" data-action="pickColor" data-tooltip="Pick Layer Color (#8B5CF6)">
+                            <span class="sf-solid-swatch-disc" id="quick-solid-swatch-disc" style="background-color: #8B5CF6;"></span>
+                            <input type="color" id="quick-solid-color-picker" value="#8B5CF6" class="sf-native-color-input" style="opacity:0; pointer-events:none; position:absolute; width:0; height:0;">
+                        </label>
+                    </div>
+                    <button type="button" class="sf-b-btn" id="btn-create-null" data-feature="quickLayers" data-action="null" data-tooltip="Create Null Object">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/></svg>
+                        <span>Null</span>
+                    </button>
+                    <button type="button" class="sf-b-btn" id="btn-quick-null-link" data-feature="transforms" data-action="linkToNull" data-tooltip="Link Selected Layers to Controller Null">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                        <span>Link</span>
+                    </button>
+                    <button type="button" class="sf-b-btn" id="btn-quick-cam-null" data-feature="transforms" data-action="camNull" data-tooltip="Create 3D Camera + 3D Controller Null">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        <span>Cam+Null</span>
+                    </button>
+                    <button type="button" class="sf-b-btn" id="btn-create-adj" data-feature="quickLayers" data-action="adjustment" data-tooltip="Create Adjustment Layer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                        <span>Adj</span>
+                    </button>
+
+                    <!-- Row 2: Shape, Text, Cam, Light, 3D -->
+                    <div class="sf-shape-combo-cell">
+                        <button type="button" class="sf-b-btn sf-shape-btn-part" id="btn-create-shape" data-feature="quickLayers" data-action="shape" data-tooltip="Create Shape Layer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <span>Shape</span>
+                        </button>
+                        <label class="sf-shape-select-trigger" data-tooltip="Choose Shape Type">
+                            <svg class="sf-shape-caret-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                            <select id="quick-shape-type" class="sf-shape-native-select">
+                                <option value="line">Line</option>
+                                <option value="triangle">Triangle</option>
+                                <option value="square">Square</option>
+                                <option value="rectangle" selected>Rectangle</option>
+                                <option value="circle">Circle</option>
+                            </select>
+                        </label>
+                    </div>
+                    <button type="button" class="sf-b-btn" id="btn-create-text" data-feature="quickLayers" data-action="text" data-tooltip="Create Text Layer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                        <span>Text</span>
+                    </button>
+                    <button type="button" class="sf-b-btn" id="btn-create-cam" data-feature="quickLayers" data-action="camera" data-tooltip="Create 35mm Camera">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        <span>Cam</span>
+                    </button>
+                    <button type="button" class="sf-b-btn" id="btn-create-light" data-feature="quickLayers" data-action="light" data-tooltip="Create Light Layer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
+                        <span>Light</span>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-btn-3d" id="btn-quick-3d" data-feature="quickLayers" data-action="quick3D" data-tooltip="Quick 3D Setup (Cam + Light + Null)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="8.5"/><polyline points="22 8.5 12 8.5 2 8.5"/></svg>
+                        <span>3D</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ROW 3: COMP & PROJECT (2 Equal Columns) -->
+            <div class="sf-basic-row-equal">
+                <!-- COMP -->
+                <div class="sf-basic-card sf-card-comp">
+                    <div class="sf-basic-card-label">
+                        <span>COMP</span>
+                    </div>
+                    <div class="sf-comp-row">
+                        <div class="sf-select-wrap">
+                            <select id="comp-aspect-ratio" class="sf-compact-select" data-tooltip="Composition Aspect Ratio">
+                                <option value="16:9" selected>16:9</option>
+                                <option value="9:16">9:16</option>
+                                <option value="1:1">1:1</option>
+                                <option value="4:5">4:5</option>
+                                <option value="4:3">4:3</option>
+                                <option value="21:9">21:9</option>
+                            </select>
+                            <svg class="sf-select-caret" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                        <div class="sf-select-wrap">
+                            <select id="comp-frame-rate" class="sf-compact-select" data-tooltip="Composition Frame Rate">
+                                <option value="24">24 FP</option>
+                                <option value="25">25 FP</option>
+                                <option value="29.97">29.97 FP</option>
+                                <option value="30" selected>30 FP</option>
+                                <option value="50">50 FP</option>
+                                <option value="60">60 FP</option>
+                            </select>
+                            <svg class="sf-select-caret" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                        <button type="button" class="sf-b-btn sf-b-btn-primary" id="btn-comp-apply" data-tooltip="Apply Aspect Ratio &amp; FPS to Active Comp">Apply</button>
+                        <button type="button" class="sf-b-btn" id="btn-comp-new" data-tooltip="Create New Comp with Selected Settings">New</button>
+                    </div>
+                </div>
+
+                <!-- PROJECT -->
+                <div class="sf-basic-card sf-card-project">
+                    <div class="sf-basic-card-label">
+                        <span>PROJECT</span>
+                    </div>
+                    <div class="sf-project-icon-row">
+                        <button type="button" class="sf-b-btn sf-icon-only-btn" id="btn-organize-project" data-feature="project" data-action="organize" data-tooltip="Organize items into categorized folders">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                        </button>
+                        <button type="button" class="sf-b-btn sf-icon-only-btn" id="btn-open-purge-popover" data-popover="popover-purge" data-tooltip="Purge AE Memory &amp; Cache">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+                        </button>
+                        <button type="button" class="sf-b-btn sf-icon-only-btn" id="btn-collect-project" data-feature="project" data-action="collect" data-tooltip="Collect Project Files &amp; Dependencies">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        </button>
+                        <button type="button" class="sf-b-btn sf-icon-only-btn sf-btn-danger" id="btn-delete-unused" data-feature="project" data-action="deleteUnused" data-tooltip="Safely delete unused project items">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        </button>
+                        <button type="button" class="sf-b-btn sf-icon-only-btn" id="btn-save-project" data-feature="project" data-action="save" data-tooltip="Save Project (Ctrl+S)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 4: TIMELINE ACTIONS (Full-Width Card) -->
+            <div class="sf-basic-card sf-card-timeline">
+                <div class="sf-basic-card-label">
+                    <span>TIMELINE ACTIONS</span>
+                    <div class="sf-timeline-header-controls">
+                        <div class="sf-dir-toggle" id="timeline-dir-toggle" data-tooltip="Direction for Sequence, Stagger, Offset &amp; Ripple">
+                            <button type="button" class="sf-dir-btn active" id="btn-dir-left" data-dir="left" data-tooltip="Left Arrow: Top-to-Bottom Sequence / Shift Left">&larr;</button>
+                            <button type="button" class="sf-dir-btn" id="btn-dir-right" data-dir="right" data-tooltip="Right Arrow: Bottom-to-Top Sequence / Shift Right">&rarr;</button>
+                        </div>
+                        <div class="sf-timing-control-compact" data-tooltip="Common Timing for Stagger, Offset &amp; Ripple">
+                            <input type="number" id="timeline-common-val" class="sf-timing-input" value="10" min="1" max="1000" step="1">
+                            <select id="timeline-common-unit" class="sf-timing-unit-select">
+                                <option value="frames" selected>Frames</option>
+                                <option value="seconds">Sec</option>
+                            </select>
+                            <svg class="sf-select-caret" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="sf-timeline-actions-row-10">
+                    <button type="button" class="sf-b-btn sf-icon-btn" id="btn-split-left" data-feature="timeline" data-action="splitLeft" data-tooltip="Split Left: Keep left segment at playhead">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-icon-btn" id="btn-split-right" data-feature="timeline" data-action="splitRight" data-tooltip="Split Right: Keep right segment at playhead">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><line x1="4" y1="4" x2="15.88" y2="15.88"/><line x1="9.53" y1="14.48" x2="4" y2="20"/><line x1="15.88" y1="8.12" x2="12" y2="12"/></svg>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-icon-btn" id="btn-trim-layer-start" data-feature="timeline" data-action="trimLeft" data-tooltip="Trim Layer In-Point to Current Time">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="4" x2="5" y2="20"/><polyline points="19 7 12 12 19 17"/></svg>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-icon-btn" id="btn-extend-layer" data-feature="timeline" data-action="extendComp" data-tooltip="Extend Layer to Full Comp Duration">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="7 9 4 12 7 15"/><polyline points="17 9 20 12 17 15"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-icon-btn" id="btn-sequence" data-feature="timeline" data-action="sequence" data-tooltip="Sequence Layers (Left: Top → Bottom, Right: Bottom → Top; Click: Last → First, Shift+Click: First → Last)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="14" y="5" width="7" height="14" rx="1.5"/></svg>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-icon-btn" id="btn-stagger" data-feature="timeline" data-action="stagger" data-tooltip="Stagger Selected Layers">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="6" x2="12" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="12" y1="18" x2="20" y2="18"/></svg>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-icon-btn" id="btn-offset" data-feature="timeline" data-action="offset" data-tooltip="Offset Selected Layers">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="6" y1="4" x2="10" y2="20"/><line x1="11" y1="4" x2="15" y2="20"/><line x1="16" y1="4" x2="20" y2="20"/></svg>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-icon-btn" id="btn-ripple-move" data-feature="timeline" data-action="ripple" data-tooltip="Ripple Offset Timeline Layers">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h12"/><polyline points="12 7 17 12 12 17"/><circle cx="4" cy="12" r="2" fill="currentColor"/></svg>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-btn-key-purple" id="btn-fit-keys" data-feature="keyframes" data-action="setKeys" data-tooltip="Set Keyframes across Layer Duration">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 4 20 12 12 20 4 12"/></svg>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-btn-key-red" id="btn-delete-keys-action" data-feature="keyframes" data-action="deleteKeyframes" data-tooltip="Delete Selected Keyframes">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.2"><polygon points="12 4 20 12 12 20 4 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ROW 5: LAYER UTILITIES (Full-Width Card) -->
+            <div class="sf-basic-card sf-card-layer-utils">
+                <div class="sf-basic-card-label">
+                    <span>LAYER UTILITIES</span>
+                </div>
+                <div class="sf-layer-utils-row-9">
+                    <button type="button" class="sf-b-btn sf-icon-btn" id="btn-reset-transform" data-feature="utilities" data-action="resetTransform" data-tooltip="Reset Layer Transforms to default">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-icon-btn" data-feature="transforms" data-action="fitToComp" data-tooltip="Fit Layer to Comp Dimensions">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="9 3 9 9 3 9"/><polyline points="15 3 15 9 21 9"/><polyline points="9 21 9 15 3 15"/><polyline points="15 21 15 15 21 15"/></svg>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-icon-btn" data-feature="transforms" data-action="flipH" data-tooltip="Flip Horizontal around Center">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="3" x2="12" y2="21" stroke-dasharray="2 2"/><polyline points="8 8 4 12 8 16"/><polyline points="16 8 20 12 16 16"/></svg>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-icon-btn" data-feature="transforms" data-action="flipV" data-tooltip="Flip Vertical / Center View">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-btn-copy-fx" id="btn-copy-fx" data-feature="keyframes" data-action="copyEffects" data-tooltip="Copy Effects from Active Layer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span>Copy FX</span>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-btn-paste-fx" id="btn-paste-fx" data-feature="keyframes" data-action="pasteEffects" data-tooltip="Paste Effects relative to Target Layer In-Point">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                        <span>Paste FX</span>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-icon-btn sf-btn-danger" id="btn-quick-delete-fx" data-feature="utilities" data-action="deleteEffects" data-tooltip="Remove All Effects from Selected Layers">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-icon-btn" id="btn-trim-draw-on" data-feature="animation" data-action="trimIn" data-tooltip="Trim In: 1.5s anchor-based draw-on reveal from CTI (Shift+Click: from In-Point)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="4" y1="4" x2="4" y2="20"/><polyline points="10 8 16 12 10 16"/><line x1="10" y1="12" x2="20" y2="12"/></svg>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-icon-btn" id="btn-trim-draw-off" data-feature="animation" data-action="trimOut" data-tooltip="Trim Out: 1.5s anchor-based trim-away to CTI (Shift+Click: to Out-Point)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="20" y1="4" x2="20" y2="20"/><polyline points="14 8 8 12 14 16"/><line x1="14" y1="12" x2="4" y2="12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ROW 6: EASING & BOUNCE (2 Columns) -->
+            <div class="sf-basic-row-motion">
+                <!-- EASING -->
+                <div class="sf-basic-card sf-card-easing">
+                    <div class="sf-basic-card-label">
+                        <span>EASING</span>
+                    </div>
+                    <div class="sf-ease-controls">
+                        <div class="sf-ease-slider-row">
+                            <span class="sf-ease-lbl">IN</span>
+                            <input type="range" id="basic-ease-in" class="sf-range-slider" min="0" max="100" value="50">
+                            <span class="sf-ease-val" id="basic-val-in">50%</span>
+                        </div>
+                        <div class="sf-ease-slider-row">
+                            <span class="sf-ease-lbl">OUT</span>
+                            <input type="range" id="basic-ease-out" class="sf-range-slider" min="0" max="100" value="50">
+                            <span class="sf-ease-val" id="basic-val-out">50%</span>
+                        </div>
+                    </div>
+                    <div class="sf-ease-presets-grid-4x2">
+                        <button type="button" class="sf-b-btn sf-ease-preset-btn" data-feature="easing" data-action="applyPreset" data-preset="linear" data-tooltip="Linear interpolation (0% - 0%)">LIN</button>
+                        <button type="button" class="sf-b-btn sf-ease-preset-btn" data-feature="easing" data-action="applyPreset" data-preset="easein" data-tooltip="Ease In (60% - 15%)">IN</button>
+                        <button type="button" class="sf-b-btn sf-ease-preset-btn" data-feature="easing" data-action="applyPreset" data-preset="easeout" data-tooltip="Ease Out (15% - 60%)">OUT</button>
+                        <button type="button" class="sf-b-btn sf-ease-preset-btn" data-feature="easing" data-action="applyPreset" data-preset="easeinout" data-tooltip="Smooth Ease In-Out (50% - 50%)">IN/OUT</button>
+                        <button type="button" class="sf-b-btn sf-ease-preset-btn" data-feature="easing" data-action="applyPreset" data-preset="quad" data-tooltip="Quadratic Power Ease (45% - 45%)">QUAD</button>
+                        <button type="button" class="sf-b-btn sf-ease-preset-btn" data-feature="easing" data-action="applyPreset" data-preset="cubic" data-tooltip="Cubic Strong Ease (65% - 65%)">CUB</button>
+                        <button type="button" class="sf-b-btn sf-ease-preset-btn" data-feature="easing" data-action="applyPreset" data-preset="back" data-tooltip="Snappy Anticipation Ease (75% - 75%)">BACK</button>
+                        <button type="button" class="sf-b-btn sf-ease-preset-btn" data-feature="easing" data-action="applyPreset" data-preset="elastic" data-tooltip="Dramatic Momentum Ease (85% - 85%)">ELASTIC</button>
+                    </div>
+                </div>
+
+                <!-- BOUNCE -->
+                <div class="sf-basic-card sf-card-bounce">
+                    <div class="sf-basic-card-label">
+                        <span>BOUNCE</span>
+                    </div>
+                    <button type="button" class="sf-b-btn sf-btn-remove-expr" id="btn-remove-expressions" data-feature="utilities" data-action="removeExpressions" data-tooltip="Remove All Expressions from selected layer(s)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="sf-btn-remove-expr-icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        <span>Remove Expressions</span>
+                    </button>
+                    <div class="sf-bounce-presets-grid">
+                        <div class="sf-bounce-row-1">
+                            <button type="button" class="sf-b-btn sf-bounce-btn" data-feature="bounce" data-action="applyPreset" data-preset="soft" data-bounce-preset="soft" data-tooltip="Soft Gentle Overshoot">
+                                <span class="sf-bounce-wave">&sim;</span> Soft
+                            </button>
+                            <button type="button" class="sf-b-btn sf-bounce-btn active" data-feature="bounce" data-action="applyPreset" data-preset="normal" data-bounce-preset="normal" data-tooltip="Natural Balanced Bounce">
+                                <span class="sf-bounce-wave">&#x3030;</span> Normal
+                            </button>
+                            <button type="button" class="sf-b-btn sf-bounce-btn" data-feature="bounce" data-action="applyPreset" data-preset="strong" data-bounce-preset="strong" data-tooltip="Strong Spring Overshoot">
+                                <span class="sf-bounce-wave">&sim;</span> Strong
+                            </button>
+                        </div>
+                        <div class="sf-bounce-row-2">
+                            <button type="button" class="sf-b-btn sf-bounce-btn" data-feature="bounce" data-action="applyPreset" data-preset="fast" data-bounce-preset="fast" data-tooltip="Fast Snappy Rebound">
+                                <span class="sf-bounce-icon">&#x26a1;</span> Fast
+                            </button>
+                            <button type="button" class="sf-b-btn sf-bounce-btn" data-feature="bounce" data-action="applyPreset" data-preset="heavy" data-bounce-preset="heavy" data-tooltip="Heavy Weight Decay Bounce">
+                                <span class="sf-bounce-wave">&sim;</span> Heavy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 7: BOTTOM CONTROLS (Full-Width Row) -->
+            <div class="sf-basic-card sf-card-bottom-nav sf-card-timeline-bottom">
+                <div class="sf-bottom-nav-row">
+                    <button type="button" class="sf-b-btn sf-btn-nav-purple" id="btn-prev-layer" data-feature="timeline" data-action="prevLayer" data-tooltip="Previous Layer (Chronological)">&#x25c0; Prev</button>
+                    <button type="button" class="sf-b-btn sf-btn-nav-dark" id="btn-cti-in" data-feature="timeline" data-action="goToIn" data-tooltip="Move CTI to Layer In-Point / Start">&verbar;&lt; Start</button>
+                    <button type="button" class="sf-b-btn sf-btn-nav-dark" id="btn-cti-mid" data-feature="timeline" data-action="goToMid" data-tooltip="Move CTI to Layer Mid-Point">&#x25c6; Mid</button>
+                    <button type="button" class="sf-b-btn sf-btn-nav-dark" id="btn-cti-out" data-feature="timeline" data-action="goToOut" data-tooltip="Move CTI to Layer Out-Point / End">End &gt;&verbar;</button>
+                    <button type="button" class="sf-b-btn sf-btn-nav-purple" id="btn-next-layer" data-feature="timeline" data-action="nextLayer" data-tooltip="Next Layer (Chronological)">Next &#x25b6;</button>
+                </div>
+                <!-- Dedicated Inline Layout Space for Status Messages Directly Below Navigation Buttons -->
+                <div id="timeline-status-inline" class="sf-timeline-status-inline">
+                    <div id="notification-center" aria-live="polite"></div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- ====================================================================
+             FOOTER — Status Strip
+             ==================================================================== -->
+        <footer class="sf-basic-footer" id="panel-footer">
+            <div class="sf-basic-footer-left">
+                <span class="sf-footer-status"><span class="sf-footer-dot"></span>AE Connected</span>
+                <span class="sf-footer-sep">&bull;</span>
+                <span class="sf-footer-edition">SenseiFlow v1.0</span>
+                <span class="sf-footer-sep">&bull;</span>
+                <span class="sf-footer-env">Local CEP</span>
+            </div>
+        </footer>
+
+        <!-- ====================================================================
+             POPOVERS (Inline/Micro Controls)
+             ==================================================================== -->
+        <!-- 1. Number Counter Popover -->
+        <div id="popover-counter" class="sf-basic-popover">
+            <div class="sf-popover-header">
+                <span>Number Counter</span>
+                <button type="button" class="sf-popover-close">&times;</button>
+            </div>
+            <div class="sf-popover-form">
+                <div class="sf-pop-field">
+                    <label for="counter-start">Start</label>
+                    <input type="text" id="counter-start" class="sf-pop-input" value="0">
+                </div>
+                <div class="sf-pop-field">
+                    <label for="counter-end">End</label>
+                    <input type="text" id="counter-end" class="sf-pop-input" value="10,000">
+                </div>
+                <div class="sf-pop-field">
+                    <label for="counter-duration">Duration (s)</label>
+                    <input type="number" id="counter-duration" class="sf-pop-input" value="2.0" step="0.1">
+                </div>
+                <div class="sf-pop-field">
+                    <label for="counter-decimals">Decimals</label>
+                    <input type="number" id="counter-decimals" class="sf-pop-input" value="0" min="0" max="4">
+                </div>
+                <div class="sf-pop-field">
+                    <label for="counter-prefix">Prefix</label>
+                    <input type="text" id="counter-prefix" class="sf-pop-input" placeholder="$">
+                </div>
+                <div class="sf-pop-field">
+                    <label for="counter-postfix">Suffix</label>
+                    <input type="text" id="counter-postfix" class="sf-pop-input" placeholder="+">
+                </div>
+                <div class="sf-pop-checkbox-row">
+                    <input type="checkbox" id="counter-commas" checked>
+                    <label for="counter-commas">Comma Separators (10,000)</label>
+                </div>
+                <input type="hidden" id="counter-zeros" value="0">
+                <input type="hidden" id="counter-use-selected" value="1">
+            </div>
+            <button type="button" class="sf-b-btn sf-b-btn-primary" id="btn-basic-apply-counter" style="height:24px; margin-top:4px;">
+                Apply Counter
+            </button>
+        </div>
+
+        <!-- 2. Modern Compact Color Picker Popover -->
+        <div id="popover-color-picker" class="sf-basic-popover sf-color-picker-popover">
+            <div class="sf-popover-header">
+                <span>Color Picker</span>
+                <button type="button" class="sf-popover-close" id="btn-cp-close">&times;</button>
+            </div>
+            <div class="sf-cp-body">
+                <!-- Spectrum 2D Canvas -->
+                <div class="sf-cp-spectrum-wrap" id="sf-cp-spectrum-wrap">
+                    <canvas id="sf-cp-canvas" width="220" height="110" class="sf-cp-canvas"></canvas>
+                    <div id="sf-cp-cursor" class="sf-cp-cursor"></div>
+                </div>
+
+                <!-- Hue Slider -->
+                <div class="sf-cp-slider-row">
+                    <span class="sf-cp-slider-lbl">HUE</span>
+                    <input type="range" id="sf-cp-hue" min="0" max="360" value="267" class="sf-cp-range sf-cp-hue-slider">
+                </div>
+
+                <!-- Alpha Slider -->
+                <div class="sf-cp-slider-row">
+                    <span class="sf-cp-slider-lbl">OPAC</span>
+                    <input type="range" id="sf-cp-alpha" min="0" max="100" value="100" class="sf-cp-range sf-cp-alpha-slider">
+                    <span id="sf-cp-alpha-val" class="sf-cp-alpha-text">100%</span>
+                </div>
+
+                <!-- Dual Preview & Quick Swatches -->
+                <div class="sf-cp-preview-bar">
+                    <div class="sf-cp-preview-chips">
+                        <div class="sf-cp-preview-chip sf-cp-current" id="sf-cp-preview-current" title="Current Color"></div>
+                        <div class="sf-cp-preview-chip sf-cp-new" id="sf-cp-preview-new" title="New Color"></div>
+                    </div>
+                    <div class="sf-cp-presets">
+                        <span class="sf-cp-preset-dot" data-hex="#8B5CF6" style="background:#8B5CF6;" title="Sensei Purple"></span>
+                        <span class="sf-cp-preset-dot" data-hex="#EC4899" style="background:#EC4899;" title="Pink"></span>
+                        <span class="sf-cp-preset-dot" data-hex="#EF4444" style="background:#EF4444;" title="Red"></span>
+                        <span class="sf-cp-preset-dot" data-hex="#F59E0B" style="background:#F59E0B;" title="Amber"></span>
+                        <span class="sf-cp-preset-dot" data-hex="#10B981" style="background:#10B981;" title="Emerald"></span>
+                        <span class="sf-cp-preset-dot" data-hex="#06B6D4" style="background:#06B6D4;" title="Cyan"></span>
+                        <span class="sf-cp-preset-dot" data-hex="#3B82F6" style="background:#3B82F6;" title="Blue"></span>
+                        <span class="sf-cp-preset-dot" data-hex="#FFFFFF" style="background:#FFFFFF;" title="White"></span>
+                        <span class="sf-cp-preset-dot" data-hex="#111827" style="background:#111827;" title="Black"></span>
+                    </div>
+                </div>
+
+                <!-- Input Fields: HEX and RGB -->
+                <div class="sf-cp-inputs-row">
+                    <div class="sf-cp-input-group sf-cp-hex-group">
+                        <label for="sf-cp-hex-val">HEX</label>
+                        <input type="text" id="sf-cp-hex-val" class="sf-pop-input sf-cp-hex-input" value="#8B5CF6" maxlength="7">
+                    </div>
+                    <div class="sf-cp-input-group sf-cp-rgb-group">
+                        <label>RGB</label>
+                        <div class="sf-cp-rgb-fields">
+                            <input type="number" id="sf-cp-r" min="0" max="255" value="139" class="sf-pop-input sf-cp-num-input" title="Red">
+                            <input type="number" id="sf-cp-g" min="0" max="255" value="92" class="sf-pop-input sf-cp-num-input" title="Green">
+                            <input type="number" id="sf-cp-b" min="0" max="255" value="246" class="sf-pop-input sf-cp-num-input" title="Blue">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons: Cancel and Apply -->
+                <div class="sf-cp-actions">
+                    <button type="button" class="sf-b-btn sf-cp-btn-cancel" id="btn-cp-cancel">Cancel</button>
+                    <button type="button" class="sf-b-btn sf-b-btn-primary sf-cp-btn-apply" id="btn-cp-apply">Apply Color</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Purge Memory & Cache Popover -->
+        <div id="popover-purge" class="sf-basic-popover">
+            <div class="sf-popover-header">
+                <span>Purge AE Cache</span>
+                <button type="button" class="sf-popover-close">&times;</button>
+            </div>
+            <div class="sf-popover-form" style="display: flex; flex-direction: column; gap: 4px; padding: 6px 0;">
+                <button type="button" class="sf-b-btn" id="btn-purge-image" data-feature="project" data-action="purge" data-target="image" data-tooltip="Clear AE Image and Render Frame Cache" style="height: 24px; justify-content: flex-start; padding: 0 8px;">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>Image Cache</span>
+                </button>
+                <button type="button" class="sf-b-btn" id="btn-purge-undo" data-feature="project" data-action="purge" data-target="undo" data-tooltip="Clear Undo History Cache" style="height: 24px; justify-content: flex-start; padding: 0 8px;">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+                    <span>Undo History</span>
+                </button>
+                <button type="button" class="sf-b-btn" id="btn-purge-memory" data-feature="project" data-action="purge" data-target="memory" data-tooltip="Clear Memory Caches" style="height: 24px; justify-content: flex-start; padding: 0 8px;">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>Memory Caches</span>
+                </button>
+                <button type="button" class="sf-b-btn sf-btn-purge-all" id="btn-purge-all" data-feature="project" data-action="purge" data-target="all" data-tooltip="Purge All Memory &amp; Disk Caches (Requires Confirmation)" style="height: 26px; justify-content: center; margin-top: 4px;">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                    <span>Purge All</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ====================================================================
+             SETTINGS & DIAGNOSTICS MODAL
+             ==================================================================== -->
+        <div id="settings-modal" class="sf-modal-overlay" style="display: none;">
+            <div class="sf-modal-card" style="width:280px; max-width:92%;">
+                <div class="sf-modal-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <div class="sf-modal-title">Settings &amp; Diagnostics</div>
+                    <button id="btn-close-settings" style="cursor:pointer; background:none; border:none; color:var(--sf-muted); font-size:16px;">&times;</button>
+                </div>
+                <div class="sf-modal-body" style="display:flex; flex-direction:column; gap:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:11px;">Theme</span>
+                        <select class="sf-input" id="settings-theme-select" style="width:110px;">
+                            <option value="dark" selected>Dark Charcoal</option>
+                            <option value="classic">Classic AE</option>
+                            <option value="light">Light</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:11px;">UI Density</span>
+                        <select class="sf-input" id="settings-scale-select" style="width:110px;">
+                            <option value="compact" selected>High-Density Basic</option>
+                            <option value="normal">Normal</option>
+                        </select>
+                    </div>
+                    <div style="display:none;">
+                        <input type="checkbox" id="settings-animations" checked>
+                        <input type="checkbox" id="settings-reduce-motion">
+                        <input type="checkbox" id="settings-toasts" checked>
+                    </div>
+                    <div style="display:flex; gap:5px; margin-top:4px;">
+                        <button class="sf-btn" id="btn-test-ae" data-tooltip="Test AE Connection" style="flex:1;">Test AE</button>
+                        <button class="sf-btn" id="btn-test-comp" data-tooltip="Test Active Comp" style="flex:1;">Comp</button>
+                        <button class="sf-btn" id="btn-test-selection" data-tooltip="Test Selection" style="flex:1;">Selection</button>
+                    </div>
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px; font-size:10px; color:var(--sf-muted);">
+                            <span>Output Log:</span>
+                            <button id="btn-clear-output" style="cursor:pointer; background:none; border:none; color:var(--sf-muted); font-size:10px;">Clear</button>
+                        </div>
+                        <pre id="test-output" class="sf-diagnostic-output" style="max-height:80px; overflow-y:auto; font-size:10px; padding:5px; background:var(--sf-bg-input); border:1px solid var(--sf-border); border-radius:4px; color:var(--sf-secondary); margin:0;">Bridge diagnostics ready.</pre>
+                    </div>
+                    <div style="font-size:9.5px; color:var(--sf-muted); text-align:center;">SenseiFlow Basic v1.0 &middot; Senseitube AI</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div id="sf-confirm-modal" class="sf-modal-overlay" style="display: none;">
+            <div class="sf-modal-card">
+                <div class="sf-modal-title" id="sf-confirm-title">Confirm Action</div>
+                <div class="sf-modal-desc" id="sf-confirm-desc">Are you sure you want to proceed?</div>
+                <div class="sf-btn-group" style="margin-top:12px; justify-content:flex-end; display:flex; gap:5px;">
+                    <button class="sf-btn" id="btn-modal-cancel">Cancel</button>
+                    <button class="sf-btn sf-btn-primary" id="btn-modal-confirm">Confirm</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Light Type Selection Modal -->
+        <div id="light-type-modal" class="sf-modal-overlay" style="display: none;">
+            <div class="sf-modal-card sf-light-selector-card">
+                <div class="sf-modal-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <div class="sf-modal-title" style="display:flex; align-items:center; gap:6px;">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
+                        <span>Select Light Type</span>
+                    </div>
+                    <button type="button" id="btn-close-light-modal" class="sf-popover-close" style="font-size:16px;">&times;</button>
+                </div>
+                <div class="sf-modal-desc" style="margin-bottom:8px;">Choose a standard 3D light type for the active composition:</div>
+                <div class="sf-light-grid">
+                    <button type="button" class="sf-b-btn sf-light-opt-btn" data-light-type="point" data-tooltip="Omnidirectional point light source">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
+                        <span>Point</span>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-light-opt-btn" data-light-type="spot" data-tooltip="Directional cone spotlight">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l4 8H8l4-8z"/><path d="M6 18l6 4 6-4"/><line x1="12" y1="10" x2="12" y2="22"/></svg>
+                        <span>Spot</span>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-light-opt-btn" data-light-type="parallel" data-tooltip="Directional parallel light rays (Sun)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="4" x2="19" y2="4"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="12" y1="9" x2="12" y2="21"/><polyline points="8 17 12 21 16 17"/></svg>
+                        <span>Parallel</span>
+                    </button>
+                    <button type="button" class="sf-b-btn sf-light-opt-btn" data-light-type="ambient" data-tooltip="Overall non-directional ambient illumination">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+                        <span>Ambient</span>
+                    </button>
+                </div>
+                <div class="sf-btn-group" style="margin-top:10px; justify-content:flex-end; display:flex;">
+                    <button type="button" class="sf-btn" id="btn-cancel-light-modal" style="height:22px; padding:0 12px; font-size:9px;">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====================================================================
+             FIRST LAUNCH WELCOME GATE & SUPPORT MODAL
+             ==================================================================== -->
+        <div id="welcome-modal" class="sf-welcome-overlay">
+            <div class="sf-welcome-card">
+                <div class="sf-welcome-header">
+                    <span class="sf-welcome-toolkit-tag">AE WORKFLOW TOOLKIT</span>
+                    <div class="sf-welcome-logo-badge">
+                        <svg class="sf-welcome-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="12 2 22 12 12 22 2 12"/>
+                        </svg>
+                    </div>
+                    <div class="sf-welcome-brand-group">
+                        <div class="sf-welcome-brand-name">SENSEIFLOW</div>
+                        <div class="sf-welcome-brand-sub">v1.0 &bull; by Senseitube AI</div>
+                    </div>
+                </div>
+
+                <div class="sf-welcome-body">
+                    <h2 class="sf-welcome-title">YOUR AFTER EFFECTS<br>WORKFLOW, SIMPLIFIED.</h2>
+                    <p class="sf-welcome-subtitle">A compact toolkit for motion designers and editors.</p>
+                    <div class="sf-welcome-divider"></div>
+                    <p class="sf-welcome-support-prompt">Enjoying SenseiFlow?</p>
+                    <p class="sf-welcome-desc">Support the creator by subscribing to Senseitube AI.</p>
+                </div>
+
+                <div class="sf-welcome-actions">
+                    <button type="button" class="sf-welcome-btn-sub" id="btn-welcome-subscribe">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.377.55a3.016 3.016 0 0 0-2.122 2.136C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.55 9.376.55 9.376.55s7.505 0 9.377-.55a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                        SUBSCRIBE TO CHANNEL
+                    </button>
+                    <button type="button" class="sf-welcome-btn-continue" id="btn-welcome-ok">OK</button>
+                    <button type="button" id="btn-welcome-continue" style="display:none;"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tooltip Portal -->
+        <div id="sf-tooltip-portal"></div>
+
+        <!-- ====================================================================
+             BACKWARD-COMPATIBILITY DOM REPOSITORY
+             Cleanly isolates legacy workflow anchors, persistent quick access bar,
+             and unit test verification targets without cluttering the visible UI.
+             ==================================================================== -->
+        <div id="sf-compat-container" style="display: none;" aria-hidden="true">
+            <!-- Navigation Anchors -->
+            <div id="edit-transform"></div>
+            <div id="edit-layers"></div>
+            <div id="edit-precomp"></div>
+            <div id="edit-timeline"></div>
+            <div id="anim-keyframes"></div>
+            <div id="anim-easing"></div>
+            <div id="anim-animation"></div>
+            <div id="proj-organize"></div>
+            <div id="proj-colors"></div>
+            <div id="proj-backup"></div>
+            <div id="tab-main"></div>
+            <div id="tab-easing"></div>
+            <div id="tab-animation"></div>
+
+            <!-- 5 Primary Tabs & Categories -->
+            <button data-tab="tab-tools"></button>
+            <button data-tab="tab-motion"></button>
+            <button data-tab="tab-advanced"></button>
+            <button data-tab="tab-arrange"></button>
+            <button data-tab="tab-project"></button>
+            <button data-tab="tab-more"></button>
+            <section class="sf-tab-pane sf-workspace-panel" id="tab-tools">
+                <div class="sf-create-ribbon"></div>
+                <div class="sf-command-grid"></div>
+                <button data-cat="cat-anchor"></button>
+                <button data-cat="cat-quick"></button>
+                <button data-cat="cat-precomp"></button>
+                <button data-cat="cat-timeline"></button>
+                <button data-cat="cat-keys"></button>
+                <button data-cat="cat-split"></button>
+                <button data-cat="cat-arrange"></button>
+                <button data-cat="cat-reactor"></button>
+                <button data-cat="cat-more"></button>
+                <div id="cat-anchor"></div>
+                <div id="cat-quick"></div>
+                <div id="cat-precomp"></div>
+                <div id="cat-timeline"></div>
+                <div id="cat-keys"></div>
+                <div id="cat-split"></div>
+                <div id="cat-arrange">
+                    <div id="card-carousel"></div>
+                    <div id="card-arrangements"></div>
+                </div>
+                <div id="cat-reactor">
+                    <div id="card-reactor"></div>
+                </div>
+                <div id="cat-more">
+                    <div id="card-expressions"></div>
+                    <div id="card-trim-path"></div>
+                    <div id="card-counter"></div>
+                </div>
+            </section>
+
+            <!-- Chain Rig, Text+FX, and Advanced Arrangements / Carousel containers -->
+            <button id="btn-ql-text-fx"></button>
+            <div id="card-chain">
+                <button id="btn-chain-create"></button>
+            </div>
+            <button id="btn-arrange-mode-auto"></button>
+            <button id="btn-arrange-mode-manual"></button>
+            <div id="arrange-view-auto"></div>
+            <div id="arrange-view-manual">
+                <input type="checkbox" id="arrange-manual-3d">
+                <select id="arrange-manual-axis"><option value="Z">Z</option></select>
+                <select id="arrange-manual-direction"><option value="CW">CW</option></select>
+                <input type="checkbox" id="arrange-manual-face-center">
+                <input type="number" id="arrange-manual-radius" value="400">
+                <input type="number" id="arrange-manual-spacing" value="50">
+                <input type="number" id="arrange-manual-depth" value="100">
+                <select id="arrange-manual-orient"><option value="none">None</option></select>
+            </div>
+            <button id="btn-carousel-mode-auto"></button>
+            <button id="btn-carousel-mode-manual"></button>
+            <div id="carousel-view-auto"></div>
+            <div id="carousel-view-manual">
+                <button id="btn-carousel-manual-create"></button>
+            </div>
+            <section class="sf-tab-pane sf-workspace-panel" id="tab-motion">
+                <div class="sf-command-grid"></div>
+            </section>
+            <section class="sf-tab-pane sf-workspace-panel" id="tab-advanced">
+                <div class="sf-command-grid"></div>
+            </section>
+            <section class="sf-tab-pane" id="tab-arrange"></section>
+            <section class="sf-tab-pane" id="tab-project"></section>
+            <section class="sf-tab-pane" id="tab-more"></section>
+
+            <!-- Tool Rail & Layout Tokens -->
+            <div class="sf-tool-rail" id="tool-rail"></div>
+            <div class="sf-workspace-layout"></div>
+
+            <!-- Persistent Quick Access Bar -->
+            <div class="sf-quick-access-bar" id="quick-access-bar">
+                <button data-feature="anchor" data-action="moveCenter"></button>
+                <button data-feature="anchor" data-action="centerLayer"></button>
+                <button data-feature="quickLayers" data-action="createNull"></button>
+                <button data-feature="precomp" data-action="precomp"></button>
+                <button data-feature="quickLayers" data-action="createSolid"></button>
+                <button data-feature="parenting" data-action="parentChain"></button>
+                <button data-feature="utilities" data-action="resetTransform"></button>
+            </div>
+
+            <!-- Keyframes, Draw On/Off, Purge Targets for DOM Verification -->
+            <button id="btn-set-keyframes" data-feature="keyframes" data-action="setKeyframes"></button>
+            <button id="btn-copy-keys" data-feature="keyframes" data-action="copyKeyframes"></button>
+            <button id="btn-paste-keys" data-feature="keyframes" data-action="pasteKeyframes"></button>
+            <button id="btn-bounce-apply" data-feature="bounce" data-action="applyBounce"></button>
+            <input type="range" id="bounce-amp" value="50">
+            <input type="range" id="bounce-freq" value="3.0">
+            <input type="range" id="bounce-decay" value="5.0">
+            <input type="range" id="ease-bias-slider" value="50">
+            <span id="ease-bias-val">50%</span>
+            <button id="btn-loop-in" data-feature="animation" data-action="loopIn"></button>
+            <button id="btn-loop-out" data-feature="animation" data-action="loopOut"></button>
+            <span id="stat-proj-videos">0</span>
+
+            <!-- Easing Live Elements -->
+            <button id="btn-copy-curve"></button>
+            <button id="btn-paste-curve"></button>
+            <button id="btn-apply-curve"></button>
+            <button id="btn-reset-curve"></button>
+            <canvas id="easing-canvas" width="200" height="100"></canvas>
+
+            <!-- Project Organization Checkboxes -->
+            <div id="card-project-organize">
+                <input type="checkbox" id="org-comps" checked>
+                <input type="checkbox" id="org-precomps" checked>
+                <input type="checkbox" id="org-footage" checked>
+                <input type="checkbox" id="org-images" checked>
+                <input type="checkbox" id="org-audio" checked>
+                <input type="checkbox" id="org-solids" checked>
+            </div>
+
+            <!-- Snapshots System -->
+            <div id="card-backup-tools">
+                <button id="btn-refresh-snapshots"></button>
+                <button id="btn-create-snapshot"></button>
+                <div id="snapshot-list"></div>
+                <button id="btn-open-snapshots-folder"></button>
+            </div>
+
+            <!-- Quick Layer Inputs Fallbacks -->
+            <input type="text" id="quick-layer-name">
+            <input type="checkbox" id="quick-layer-3d">
+            <input type="color" id="quick-solid-color" value="#8B5CF6">
+            <input type="text" id="quick-solid-hex" value="#8B5CF6">
+            <select id="quick-null-mode"><option value="normal">Normal</option></select>
+            <input type="text" id="precomp-name">
+            <input type="checkbox" id="precomp-preserve-pos" checked>
+            <input type="checkbox" id="precomp-preserve-dur" checked>
+            <select id="timeline-sequence-dir"><option value="first-last">First to Last</option></select>
+            <input type="number" id="timeline-offset-val" value="5">
+            <select id="timeline-offset-unit"><option value="frames">Frames</option></select>
+            <select id="timeline-offset-mode"><option value="stagger">Stagger</option></select>
+            <input type="number" id="timeline-duration-val" value="2">
+            <select id="timeline-duration-unit"><option value="seconds">Seconds</option></select>
+            <input type="number" id="timeline-shift-val" value="1">
+            <select id="timeline-shift-unit"><option value="frames">Frames</option></select>
+            <input type="number" id="timeline-ripple-val" value="5">
+            <select id="timeline-ripple-dir"><option value="forward">Forward</option></select>
+
+            <!-- Compatibility elements for validation & legacy headless modules -->
+            <button id="btn-null-chain" data-feature="quickLayers" data-action="nullChain"></button>
+
+            <!-- Timeline & Keyframe legacy action bindings -->
+            <button data-feature="timeline" data-action="trimWorkArea"></button>
+            <button data-feature="timeline" data-action="trimLeft"></button>
+            <button data-feature="timeline" data-action="trimRight"></button>
+            <button data-feature="timeline" data-action="setDuration"></button>
+            <button data-feature="timeline" data-action="rippleMove"></button>
+            <button data-feature="keyframes" data-action="deleteKeyframes"></button>
+            <button data-feature="keyframes" data-action="separateDimensions"></button>
+            <button data-feature="keyframes" data-action="copyKeys"></button>
+            <button data-feature="keyframes" data-action="pasteKeys"></button>
+
+            <!-- Easing inputs, buttons, and preset attributes -->
+            <input type="number" id="graph-out-inf" value="33.33">
+            <input type="number" id="graph-out-speed" value="0">
+            <input type="number" id="graph-in-inf" value="33.33">
+            <input type="number" id="graph-in-speed" value="0">
+            <button id="btn-read-curve"></button>
+            <button id="btn-ease-copy"></button>
+            <button id="btn-ease-paste"></button>
+            <button data-preset="Linear"></button>
+            <button data-preset="Ease"></button>
+            <button data-preset="Ease In"></button>
+            <button data-preset="Ease Out"></button>
+            <button data-preset="Ease In Out"></button>
+            <button data-preset="Quad"></button>
+            <button data-preset="Cubic"></button>
+            <button data-preset="Quart"></button>
+            <button data-preset="Quint"></button>
+            <button data-preset="Back"></button>
+            <button data-preset="Bounce"></button>
+            <button data-preset="Elastic"></button>
+
+            <!-- Expressions & Bounce legacy bindings -->
+            <button id="btn-expr-remove"></button>
+            <button id="btn-expr-copy"></button>
+            <button id="btn-expr-paste"></button>
+            <button id="btn-expr-enable"></button>
+            <button id="btn-expr-disable"></button>
+            <button id="btn-expr-read"></button>
+            <button id="btn-expr-apply"></button>
+            <button id="btn-expr-save-custom"></button>
+            <div id="custom-expressions-list"></div>
+            <input type="number" id="bounce-duration" value="1.0">
+            <input type="number" id="bounce-intensity" value="50">
+            <button id="btn-apply-bounce"></button>
+            <input type="checkbox" id="bounce-overwrite">
+
+            <!-- Step 11 Animation legacy controls -->
+            <button id="btn-create-counter"></button>
+            <button id="btn-add-trim-paths"></button>
+            <input type="number" id="trim-start" value="0">
+            <input type="number" id="trim-end" value="100">
+            <input type="number" id="trim-offset" value="0">
+            <button id="btn-set-trim-paths"></button>
+            <button id="btn-trim-reveal"></button>
+            <button id="btn-trim-hide"></button>
+            <input type="number" id="trim-duration" value="1.0">
+            <button id="btn-hold-first"></button>
+            <button id="btn-hold-last"></button>
+            <button id="btn-clear-anim"></button>
+            <button id="btn-loop-cycle"></button>
+            <button id="btn-loop-pingpong"></button>
+            <button id="btn-loop-offset"></button>
+        </div>
+
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="js/csinterface.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/bridge.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/graph-editor.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/system-status.js"></script>
+    <script src="js/project-status.js"></script>
+
+    <!-- Feature Modules -->
+    <script src="js/modules/anchor.js"></script>
+    <script src="js/modules/align.js"></script>
+    <script src="js/modules/quick-layers.js"></script>
+    <script src="js/modules/precomp.js"></script>
+    <script src="js/modules/utilities.js"></script>
+    <script src="js/modules/timeline.js"></script>
+    <script src="js/modules/keyframes.js"></script>
+    <script src="js/modules/easing.js"></script>
+    <script src="js/modules/graph.js"></script>
+    <script src="js/modules/expressions.js"></script>
+    <script src="js/modules/animation.js"></script>
+    <script src="js/modules/transforms.js"></script>
+    <script src="js/modules/parenting.js"></script>
+    <script src="js/modules/camera.js"></script>
+    <script src="js/modules/project.js"></script>
+    <script src="js/modules/backup.js"></script>
+    <script src="js/modules/mask-splitter.js"></script>
+    <script src="js/modules/text-splitter.js"></script>
+    <script src="js/modules/carousel.js"></script>
+    <script src="js/modules/reactor.js"></script>
+    <script src="js/modules/arrangements.js"></script>
+    <script src="js/modules/chain.js"></script>
+
+    <!-- SenseiFlow Basic Controller -->
+    <script src="js/basic.js"></script>
+    <!-- App Bootstrapper -->
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+/**
+ * SenseyFlow Design Tokens & Themes
+ * Commercial-Grade Motion Design Cockpit System
+ * Background: #08090D | Main Panels: #101218, #141720 | Secondary: #181B24
+ * Accent: #8B5CF6 / #7C3AED / #A855F7 | Text: #F5F5F7, #A1A1AA, #71717A
+ */
+:root {
+    /* Core System Palette - Premium Dark Void Editor Cockpit */
+    --bg: #08090D;
+    --workspace: #08090D;
+    --panel: #10131A;
+    --panel-2: #151923;
+    --panel-3: #1E2330;
+    --border: #272B36;
+    --border-subtle: rgba(255, 255, 255, 0.05);
+    --border-strong: rgba(255, 255, 255, 0.12);
+    --border-accent: rgba(139, 92, 246, 0.45);
+
+    /* Violet / Purple Motion Accents */
+    --accent: #8B5CF6;
+    --accent-hover: #9D72FF;
+    --accent-active: #7C3AED;
+    --accent-alt: #A855F7;
+    --accent-subtle: rgba(139, 92, 246, 0.12);
+    --accent-glow: rgba(139, 92, 246, 0.25);
+    --accent-gradient: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+    --accent-gradient-hover: linear-gradient(135deg, #9D72FF 0%, #8B5CF6 100%);
+
+    /* Semantic Status */
+    --success: #10B981;
+    --success-subtle: rgba(16, 185, 129, 0.14);
+    --warning: #F59E0B;
+    --warning-subtle: rgba(245, 158, 11, 0.14);
+    --danger: #EF4444;
+    --danger-subtle: rgba(239, 68, 68, 0.14);
+    --info: #3B82F6;
+
+    /* Text Hierarchy */
+    --text: #F4F4F5;
+    --secondary: #A1A1AA;
+    --muted: #8B8F9A;
+    --text-inverse: #08090D;
+
+    /* Typography Scale - Minimum 12-13px, Standard 13-14px, Titles 14-16px, Brand 19px */
+    --sf-font-size-xs: 12px;
+    --sf-font-size-sm: 13px;
+    --sf-font-size-base: 14px;
+    --sf-font-size-md: 15px;
+    --sf-font-size-lg: 16px;
+    --sf-font-size-title: 19px;
+    --sf-font-size-counter: 18px;
+
+    /* Legacy and Compatibility Aliases */
+    --sf-purple: #8b5cf6;
+    --sf-purple-alt: #7b4dff;
+    --sf-purple-bright: #a855f7;
+    --sf-purple-hover: var(--accent-hover);
+    --sf-purple-active: var(--accent-active);
+    --sf-purple-subtle: var(--accent-subtle);
+    --sf-purple-glow: var(--accent-glow);
+    --sf-purple-border: var(--border-accent);
+    --sf-bg-void: #050507;
+    --sf-void: #050507;
+
+    --sf-bg: var(--bg);
+    --sf-workspace: var(--workspace);
+    --sf-bg-window: var(--bg);
+    --sf-panel: var(--panel);
+    --sf-panel-secondary: var(--panel-2);
+    --sf-bg-surface: var(--panel);
+    --sf-bg-surface-elevated: var(--panel-2);
+    --sf-bg-surface-hover: var(--panel-3);
+    --sf-bg-surface-active: #252A38;
+    --sf-bg-input: #0A0C11;
+    --sf-bg-tooltip: #171A22;
+
+    --sf-border: var(--border);
+    --sf-border-subtle: var(--border-subtle);
+    --sf-border-strong: var(--border-strong);
+
+    --sf-text: var(--text);
+    --sf-text-primary: var(--text);
+    --sf-text-secondary: var(--secondary);
+    --sf-text-muted: var(--muted);
+    --sf-text-inverse: var(--text-inverse);
+
+    --sf-danger: var(--danger);
+    --sf-danger-subtle: var(--danger-subtle);
+    --sf-success: var(--success);
+    --sf-success-subtle: var(--success-subtle);
+    --sf-warning: var(--warning);
+    --sf-warning-subtle: var(--warning-subtle);
+    --sf-info: var(--info);
+
+    /* Typography Hierarchy */
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+    --sf-font-family: var(--font-family);
+    --sf-font-mono: var(--font-mono);
+
+    /* Card & Control Geometry (Comfortable 28-36px button heights, 8-12px panel radius) */
+    --radius-card: 10px;
+    --radius-control: 6px;
+    --radius-pill: 9999px;
+    --radius-xs: 4px;
+
+    --sf-radius-2xs: 3px;
+    --sf-radius-xs: 4px;
+    --sf-radius-sm: 6px;
+    --sf-radius-md: 8px;
+    --sf-radius-lg: 10px;
+    --sf-radius-xl: 12px;
+    --sf-radius-full: 9999px;
+
+    /* Spacing */
+    --sf-space-3xs: 2px;
+    --sf-space-2xs: 4px;
+    --sf-space-xs: 6px;
+    --sf-space-sm: 8px;
+    --sf-space-md: 12px;
+    --sf-space-lg: 16px;
+    --sf-space-xl: 20px;
+
+    /* Buttery Smooth Motion Transitions (120-220ms ease-out) */
+    --transition-fast: 130ms cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-normal: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    --sf-transition-fast: var(--transition-fast);
+    --sf-transition-normal: var(--transition-normal);
+
+    --sf-scrollbar-track: #08090D;
+    --sf-scrollbar-thumb: #222632;
+    --sf-scrollbar-thumb-hover: var(--accent);
+}
+
+/* Base Body Application */
+body, body.theme-dark {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-family);
+}
+
+body.theme-purple {
+    --bg: #07060c;
+    --panel: #0d0c18;
+    --panel-2: #131122;
+    --panel-3: #1c1830;
+    --border: #282142;
+    --border-subtle: #1c1730;
+    --text: #f5f2ff;
+    --secondary: #a99ece;
+    --muted: #6e6494;
+    --accent: #9333ea;
+}

@@ -1,0 +1,249 @@
+/**
+ * SenseyFlow Graph & Easing Styles
+ * Professional motion-design graph canvas, Bezier handles, and preset curve thumbnails
+ */
+
+.sf-graph-wrapper {
+    width: 100%;
+    height: 110px;
+    background-color: #07080c;
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-xs);
+    position: relative;
+    overflow: hidden;
+    cursor: crosshair;
+}
+
+.sf-graph-wrapper:hover {
+    border-color: rgba(123, 77, 255, 0.45);
+}
+
+.sf-graph-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.sf-graph-info {
+    font-family: var(--sf-font-mono);
+    font-size: 8.5px;
+    color: var(--sf-text-muted);
+    background-color: rgba(9, 10, 15, 0.85);
+    padding: 1px 5px;
+    border-radius: 2px;
+    border: 1px solid var(--sf-border-subtle);
+}
+
+.sf-graph-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--sf-space-xs);
+}
+
+.sf-graph-controls .sf-btn {
+    flex: 1;
+}
+
+/* ==========================================================================
+   Hand-Drawn Graph Live Layout (Canvas + Vertical APPLY)
+   ========================================================================== */
+.sf-graph-live-container {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+    justify-content: center;
+    margin-bottom: 6px;
+    width: 100%;
+}
+
+.sf-graph-canvas-frame {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    max-width: 220px;
+    max-height: 220px;
+    min-width: 140px;
+    min-height: 140px;
+    background-color: #07080C;
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-sm);
+    overflow: hidden;
+    position: relative;
+    cursor: crosshair;
+    flex: 1;
+}
+
+.sf-graph-canvas-frame:hover {
+    border-color: rgba(139, 92, 246, 0.5);
+}
+
+.sf-btn-vertical-apply {
+    width: 38px;
+    background: var(--accent-gradient);
+    border: 1px solid rgba(139, 92, 246, 0.6);
+    border-radius: var(--sf-radius-sm);
+    color: #ffffff;
+    font-size: var(--sf-font-size-xs);
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    padding: 8px 0;
+    box-shadow: 0 2px 8px var(--sf-purple-glow);
+    transition: all var(--sf-transition-fast);
+    user-select: none;
+}
+
+.sf-btn-vertical-apply:hover {
+    background: var(--accent-gradient-hover);
+    box-shadow: 0 4px 14px var(--sf-purple-glow);
+    transform: translateY(-1px);
+}
+
+.sf-btn-vertical-apply:active {
+    transform: translateY(0);
+}
+
+.sf-graph-numeric-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: var(--sf-font-size-xs);
+    padding: 0 4px;
+}
+
+.sf-graph-handle-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--sf-text-secondary);
+}
+
+/* ==========================================================================
+   Presets Bar with Curve Icons
+   ========================================================================== */
+.sf-presets-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sf-preset-curve-buttons {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.sf-curve-btn {
+    height: 22px;
+    padding: 2px 5px;
+    background: var(--sf-bg-surface-elevated);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-xs);
+    color: var(--sf-text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--sf-transition-fast);
+}
+
+.sf-curve-btn:hover {
+    border-color: var(--sf-purple);
+    color: #ffffff;
+    background: var(--sf-bg-surface-hover);
+}
+
+.sf-curve-btn.active {
+    border-color: var(--sf-purple);
+    background: var(--sf-purple-subtle);
+    color: var(--sf-purple-hover);
+    box-shadow: 0 0 6px var(--sf-purple-glow);
+}
+
+.sf-curve-btn svg {
+    pointer-events: none;
+}
+
+/* Easing Presets Grid (Legacy & Custom) */
+.sf-preset-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+}
+
+body.panel-compact .sf-preset-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.sf-preset-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 2px;
+    background-color: var(--sf-panel-secondary);
+    border: 1px solid var(--sf-border-subtle);
+    border-radius: var(--sf-radius-xs);
+    cursor: pointer;
+    transition: all var(--sf-transition-fast);
+    gap: 2px;
+}
+
+.sf-preset-card:hover {
+    border-color: var(--sf-purple);
+    background-color: var(--sf-purple-subtle);
+    transform: translateY(-1px);
+}
+
+.sf-preset-card.active {
+    border-color: var(--sf-purple);
+    background-color: var(--sf-purple-subtle);
+    box-shadow: 0 0 6px var(--sf-purple-glow);
+}
+
+.sf-preset-thumb {
+    width: 28px;
+    height: 18px;
+    stroke: var(--sf-purple-hover);
+    fill: none;
+    stroke-width: 1.5;
+    pointer-events: none;
+}
+
+.sf-preset-title {
+    font-size: 8.5px;
+    font-weight: 600;
+    color: var(--sf-text-secondary);
+    letter-spacing: 0.2px;
+}
+
+/* Custom Preset Tag in Editor List */
+.sf-custom-preset-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sf-space-2xs);
+    max-height: 80px;
+    overflow-y: auto;
+}
+
+.sf-custom-preset-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 6px;
+    background-color: var(--sf-bg-surface);
+    border: 1px solid var(--sf-border-subtle);
+    border-radius: var(--sf-radius-xs);
+    font-size: var(--sf-font-size-2xs);
+}
+
+.sf-custom-preset-item:hover {
+    background-color: var(--sf-bg-surface-hover);
+    border-color: var(--sf-border);
+}

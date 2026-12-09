@@ -1,0 +1,3899 @@
+/**
+ * SenseiFlow Basic - High-Density AE Command Center Stylesheet
+ * Brand: Senseitube AI | Edition: BASIC
+ * 
+ * Enforces strict zero-scroll, high-density professional motion-design cockpit.
+ * Designed specifically for After Effects dockable panel constraints (280px - 360px width).
+ */
+
+/* ==========================================================================
+   Zero-Scroll Viewport Reset
+   ========================================================================== */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden !important;
+    user-select: none;
+    -webkit-user-select: none;
+    background-color: var(--sf-bg-void, #07080b);
+    color: var(--sf-text, #f4f4f5);
+    font-family: var(--sf-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif);
+    font-size: 11px;
+    box-sizing: border-box;
+}
+
+*, *:before, *:after {
+    box-sizing: border-box;
+}
+
+/* Hide scrollbars everywhere in Basic edition */
+::-webkit-scrollbar {
+    width: 0px !important;
+    height: 0px !important;
+    display: none !important;
+}
+
+/* ==========================================================================
+   Basic App Shell Container
+   ========================================================================== */
+.sf-basic-app {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+    background-color: #07080c;
+    position: relative;
+}
+
+/* ==========================================================================
+   Header (Compact 28px Bar)
+   ========================================================================== */
+.sf-basic-header {
+    height: 28px;
+    min-height: 28px;
+    max-height: 28px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #090a10;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    z-index: 50;
+}
+
+.sf-basic-brand {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: default;
+}
+
+.sf-basic-brand-icon {
+    width: 13px;
+    height: 13px;
+    color: #8b5cf6;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 3px rgba(139, 92, 246, 0.45));
+}
+
+.sf-brand-title,
+.sf-basic-brand-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.sf-basic-badge-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    padding: 1px 4.5px;
+    border-radius: 3px;
+    font-size: 7.5px;
+    letter-spacing: 0.4px;
+    line-height: 1;
+}
+
+.sf-basic-badge-meta .sf-basic-badge-basic {
+    color: #c084fc;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.sf-basic-badge-meta .sf-badge-sep {
+    color: #7c3aed;
+    font-size: 6px;
+    opacity: 0.8;
+}
+
+.sf-basic-badge-meta .sf-basic-badge-ver {
+    color: #9ca3af;
+    font-weight: 600;
+}
+
+.sf-basic-badge-basic {
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #c084fc;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    padding: 1px 4px;
+    border-radius: 3px;
+    text-transform: uppercase;
+}
+
+.sf-basic-badge-ver {
+    font-size: 7.5px;
+    color: #9ca3af;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.sf-basic-header-right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.sf-basic-status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4.5px;
+    font-size: 8.5px;
+    font-weight: 600;
+    color: #9ca3af;
+    background: #0a0c13;
+    padding: 2px 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    letter-spacing: 0.3px;
+}
+
+.sf-basic-status-indicator .sf-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #10b981;
+    flex-shrink: 0;
+    position: relative;
+}
+
+/* SenseiFlow Signature: Subtle animated purple pulse ring radiating from live AE connection */
+.sf-basic-status-indicator .sf-status-dot.active {
+    background-color: #10b981;
+    box-shadow: 0 0 4px rgba(16, 185, 129, 0.8);
+    animation: sfPulsePurple 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes sfPulsePurple {
+    0% {
+        box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.75), 0 0 4px rgba(16, 185, 129, 0.8);
+    }
+    65% {
+        box-shadow: 0 0 0 4.5px rgba(167, 139, 250, 0), 0 0 4px rgba(16, 185, 129, 0.8);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(167, 139, 250, 0), 0 0 4px rgba(16, 185, 129, 0.8);
+    }
+}
+
+.sf-basic-status-indicator .sf-status-dot.error {
+    background-color: #f59e0b;
+    box-shadow: 0 0 6px rgba(245, 158, 11, 0.6);
+    animation: none;
+}
+
+.sf-basic-header-btn {
+    background: transparent;
+    border: none;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.sf-basic-header-btn:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.sf-basic-pro-badge {
+    font-size: 8.5px;
+    font-weight: 700;
+    color: #c084fc;
+    background: rgba(192, 132, 252, 0.12);
+    border: 1px solid rgba(192, 132, 252, 0.35);
+    padding: 1px 5px;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    outline: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: all 0.15s ease;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.sf-basic-pro-badge:hover {
+    background: rgba(192, 132, 252, 0.22);
+    border-color: #c084fc;
+    color: #ffffff;
+}
+
+.sf-basic-pro-badge:active {
+    background: #7c3aed;
+    border-color: #8b5cf6;
+    color: #ffffff;
+}
+
+.sf-basic-pro-badge:focus-visible {
+    box-shadow: 0 0 0 1px #c084fc;
+}
+
+/* ==========================================================================
+   Cockpit Grid (Single Non-Scrollable Container)
+   ========================================================================== */
+.sf-basic-cockpit {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 3px 5px;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: none;
+    height: calc(100vh - 28px - 18px);
+    max-height: calc(100vh - 28px - 18px);
+    justify-content: flex-start;
+}
+
+/* Basic Card Component */
+.sf-basic-card {
+    background: #0b0d14;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 3px;
+    padding: 3px 4px 4px 4px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.sf-basic-card-label {
+    font-size: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    color: #94a3b8;
+    margin-bottom: 2.5px;
+    padding: 0 1px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    line-height: 1;
+    min-height: 13px;
+    gap: 4px;
+    user-select: none;
+    -webkit-user-select: none;
+    position: relative;
+}
+
+.sf-basic-card-label > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 3.5px;
+    flex-shrink: 0;
+    color: #94a3b8;
+}
+
+/* Distinctive Section Indicator: Purple technical glyph */
+.sf-basic-card-label > span::before {
+    content: '✦';
+    font-size: 7.5px;
+    color: #a78bfa;
+    line-height: 1;
+    opacity: 0.95;
+}
+
+/* Distinctive Section Hairline Divider Line */
+.sf-basic-card-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.05);
+    margin-left: 5px;
+}
+
+.sf-card-align .sf-basic-card-label::after {
+    margin-right: 4px;
+}
+
+/* Align Card: Creator & Brand Signature */
+.sf-align-brand-signature {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+    cursor: pointer;
+    text-decoration: none;
+    opacity: 0.72;
+    transition: opacity 0.15s ease, color 0.15s ease;
+    user-select: none;
+    -webkit-user-select: none;
+    padding: 0 4px;
+    min-width: 0;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.sf-align-brand-signature:hover {
+    opacity: 1;
+}
+
+.sf-align-brand-signature .sf-sig-main {
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 0.85px;
+    color: #a1a1aa;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.1;
+}
+
+.sf-align-brand-signature:hover .sf-sig-main {
+    color: #e4e4e7;
+}
+
+.sf-align-brand-signature .sf-sig-sub {
+    font-size: 6.5px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    color: #71717a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1;
+}
+
+.sf-align-brand-signature:hover .sf-sig-sub {
+    color: #a78bfa;
+}
+
+/* Basic Command Grid Rows */
+.sf-basic-row {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+}
+
+.sf-basic-row-2col {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 4px;
+    width: 100%;
+}
+
+.sf-top-deck-3col,
+.anchor-align-container,
+.sf-basic-row-top {
+    display: grid;
+    grid-template-columns: minmax(72px, 0.78fr) minmax(130px, 1.35fr) minmax(112px, 1.25fr);
+    gap: 4px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.sf-top-deck-3col > .sf-basic-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.sf-basic-row-3col {
+    display: grid;
+    grid-template-columns: 82px 1fr;
+    gap: 4px;
+    width: 100%;
+}
+
+.sf-basic-row-equal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    width: 100%;
+}
+
+.sf-basic-row-motion {
+    display: grid;
+    grid-template-columns: 53% 47%;
+    gap: 4px;
+    width: 100%;
+}
+
+.sf-basic-row-project {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    width: 100%;
+}
+
+/* ==========================================================================
+   Buttons & Micro Controls (Motion Design Command Deck Feel)
+   ========================================================================== */
+.sf-b-btn {
+    height: 20px;
+    background: #131622;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    color: #d1d5db;
+    font-family: inherit;
+    font-size: 8.5px;
+    font-weight: 500;
+    padding: 0 3.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    outline: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease, transform 0.08s ease;
+    box-sizing: border-box;
+    line-height: 1;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.sf-b-btn svg,
+.sf-align-btn svg {
+    width: 11px !important;
+    height: 11px !important;
+    min-width: 11px !important;
+    min-height: 11px !important;
+    max-width: 11px !important;
+    max-height: 11px !important;
+    flex-shrink: 0 !important;
+    vertical-align: middle;
+    display: inline-block;
+    pointer-events: none;
+}
+
+.sf-layers-grid .sf-b-btn svg {
+    width: 10px !important;
+    height: 10px !important;
+    min-width: 10px !important;
+    min-height: 10px !important;
+    max-width: 10px !important;
+    max-height: 10px !important;
+    margin-right: 1px;
+}
+
+.sf-b-btn:hover {
+    background: #1c2132;
+    border-color: rgba(139, 92, 246, 0.45);
+    color: #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.sf-b-btn:active, .sf-b-btn.active {
+    background: #7c3aed !important;
+    border-color: #a78bfa !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 8px rgba(124, 58, 237, 0.45);
+    transform: translateY(0.5px);
+}
+
+.sf-b-btn:focus-visible {
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 1px #a78bfa;
+}
+
+.sf-b-btn:disabled, .sf-b-btn.disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+    pointer-events: none;
+    border-color: rgba(255, 255, 255, 0.04);
+}
+
+.sf-b-btn-primary {
+    background: rgba(124, 58, 237, 0.22);
+    border-color: rgba(139, 92, 246, 0.45);
+    color: #e9d5ff;
+    font-weight: 600;
+}
+
+.sf-b-btn-primary:hover {
+    background: #7c3aed;
+    border-color: #9333ea;
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.5);
+}
+
+.sf-b-btn-primary:active, .sf-b-btn-primary.active {
+    background: #6d28d9;
+    border-color: #8b5cf6;
+    color: #ffffff;
+    transform: translateY(0.5px);
+}
+
+.sf-b-btn-primary:focus-visible {
+    border-color: #c084fc;
+    box-shadow: 0 0 0 1px #c084fc;
+}
+
+/* Micro Buttons (17px - 19px) */
+.sf-b-micro {
+    height: 18px;
+    font-size: 8.5px;
+    padding: 0 3px;
+    border-radius: 2px;
+}
+
+/* Icon-Only Buttons (clean centering, no text margins, subtle hover glow) */
+.sf-btn-icon-only {
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.sf-btn-icon-only svg {
+    margin: 0 !important;
+}
+
+.sf-btn-icon-only:hover {
+    border-color: rgba(139, 92, 246, 0.45);
+    background: #1e2230;
+}
+
+/* ==========================================================================
+   Row 1: Anchor Point 3x3 Grid
+   ========================================================================== */
+.sf-card-anchor {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-width: 0;
+    height: 100%;
+}
+
+.sf-anchor-col-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    min-height: 0;
+    gap: 2.5px;
+}
+
+.sf-anchor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 20px);
+    gap: 2px;
+    justify-content: center;
+    align-content: center;
+    width: 100%;
+    margin: 0;
+}
+
+.sf-anchor-btn {
+    width: 100%;
+    height: 20px;
+    background: #141720;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+    color: #9ca3af;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+    transition: all 0.12s ease;
+    box-sizing: border-box;
+}
+
+.sf-anchor-btn:hover {
+    background: #1f2433;
+    border-color: rgba(139, 92, 246, 0.5);
+    color: #ffffff;
+}
+
+.sf-anchor-btn.active {
+    background: #7c3aed;
+    border-color: #a78bfa;
+    color: #ffffff;
+}
+
+.sf-anchor-btn:focus-visible {
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 1px #a78bfa;
+}
+
+.sf-anchor-btn.sf-anchor-center {
+    color: #a78bfa;
+    font-weight: 700;
+    font-size: 10px;
+    background: rgba(139, 92, 246, 0.14);
+    border-color: rgba(139, 92, 246, 0.35);
+}
+
+.sf-anchor-btn.sf-anchor-center:hover {
+    background: #7c3aed;
+    border-color: #8b5cf6;
+    color: #ffffff;
+}
+
+.sf-anchor-btn.sf-anchor-center.active {
+    background: #7c3aed;
+    border-color: #a78bfa;
+    color: #ffffff;
+}
+
+.sf-anchor-center-bar {
+    width: 100%;
+    height: 19px;
+    min-height: 19px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    color: #c084fc;
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    box-sizing: border-box;
+}
+
+.sf-anchor-center-bar:hover {
+    background: #7c3aed;
+    border-color: #8b5cf6;
+    color: #ffffff;
+    box-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
+}
+
+.sf-btn-match-transform {
+    width: 100%;
+    height: 19px;
+    min-height: 19px;
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    color: #c084fc;
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    box-sizing: border-box;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 2px;
+}
+
+.sf-btn-match-transform:hover {
+    background: #7c3aed;
+    border-color: #8b5cf6;
+    color: #ffffff;
+    box-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
+}
+
+.sf-btn-match-transform:active,
+.sf-btn-match-transform.active {
+    background: #6d28d9;
+    border-color: #a78bfa;
+    color: #ffffff;
+    transform: translateY(0.5px);
+}
+
+.sf-btn-match-transform:focus-visible {
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 1px #a78bfa;
+}
+
+/* ==========================================================================
+   Row 1: Align Grid & Mode Selector (Hero Align Module)
+   ========================================================================== */
+.sf-align-target-toggle {
+    display: inline-flex;
+    gap: 2px;
+    background: #090a0f;
+    padding: 1.5px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.sf-target-pill {
+    background: transparent;
+    border: none;
+    color: #71717a;
+    font-size: 8px;
+    font-weight: 700;
+    padding: 1.5px 5px;
+    border-radius: 2px;
+    cursor: pointer;
+    line-height: 1;
+    outline: none;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.sf-target-pill:hover {
+    color: #e4e4e7;
+}
+
+.sf-target-pill.active {
+    background: #7c3aed;
+    color: #ffffff;
+}
+
+.sf-target-pill:focus-visible {
+    box-shadow: 0 0 0 1px #a78bfa;
+}
+
+.sf-card-align {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-width: 0;
+    height: 100%;
+}
+
+.sf-align-col-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    min-height: 0;
+    gap: 2.5px;
+}
+
+/* Row 1: 6-button Directional Alignment Grid */
+.sf-align-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 20px);
+    gap: 2.5px;
+    align-content: center;
+    width: 100%;
+    margin: 0;
+}
+
+.sf-align-btn {
+    height: 20px;
+    width: 100%;
+    min-width: 0;
+    padding: 0 2px;
+    font-size: 8.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5px;
+    border-radius: 2px;
+    background: #141720;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #d1d5db;
+    transition: all 0.12s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+}
+
+.sf-align-btn:hover {
+    background: #1e2230;
+    border-color: rgba(139, 92, 246, 0.45);
+    color: #ffffff;
+}
+
+.sf-align-btn.active {
+    background: #7c3aed !important;
+    border-color: #a78bfa !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 6px rgba(124, 58, 237, 0.45);
+}
+
+.sf-align-btn svg {
+    width: 10px !important;
+    height: 10px !important;
+    min-width: 10px !important;
+    min-height: 10px !important;
+    max-width: 10px !important;
+    max-height: 10px !important;
+    flex-shrink: 0 !important;
+    stroke: currentColor;
+    pointer-events: none;
+}
+
+.sf-align-btn span {
+    line-height: 1;
+    letter-spacing: -0.1px;
+}
+
+.sf-align-center-both {
+    color: #c084fc;
+}
+
+/* ==========================================================================
+   Row 1: Secondary Utilities (Center, Match, Distribute) — Reflowed 3-Column
+   ========================================================================== */
+.sf-transform-2x2,
+.sf-transform-3col,
+.sf-transform-utils-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 19px;
+    gap: 2.5px;
+    margin: 0;
+    width: 100%;
+}
+
+.sf-transform-2x2 .sf-b-btn,
+.sf-transform-utils-grid .sf-b-btn {
+    height: 19px;
+    width: 100%;
+    min-width: 0;
+    padding: 0 3px;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: -0.15px;
+    gap: 2.5px;
+    border-radius: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.sf-transform-2x2 .sf-b-btn svg,
+.sf-transform-utils-grid .sf-b-btn svg {
+    width: 9px !important;
+    height: 9px !important;
+    min-width: 9px !important;
+    min-height: 9px !important;
+    max-width: 9px !important;
+    max-height: 9px !important;
+    flex-shrink: 0 !important;
+}
+
+/* ==========================================================================
+   Row 1: 3-Column Command Deck — Column 3: Quick Layers (2x4 Grid)
+   ========================================================================== */
+.sf-card-quick-layers {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-width: 0;
+    height: 100%;
+}
+
+.sf-layers-deck-grid,
+.sf-layers-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(5, 19px) !important;
+    gap: 2px !important;
+    width: 100%;
+    flex: 1;
+    margin: 0;
+}
+
+.sf-layers-deck-grid .sf-b-btn,
+.sf-layers-grid .sf-b-btn {
+    height: 19px;
+    min-width: 0;
+    padding: 0 4px;
+    font-size: 8.5px;
+    font-weight: 500;
+    justify-content: flex-start;
+    border-radius: 2px;
+    gap: 3px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Quick Layers: Solid & Color Picker combo */
+.sf-solid-combo-cell {
+    display: flex;
+    align-items: center;
+    height: 19px;
+    width: 100%;
+    min-width: 0;
+    gap: 0;
+    position: relative;
+}
+
+.sf-solid-combo-cell .sf-solid-btn-part {
+    flex: 1;
+    min-width: 0;
+    height: 19px !important;
+    padding: 0 2px 0 4px !important;
+    font-size: 8.5px;
+    font-weight: 500;
+    justify-content: flex-start;
+    border-radius: 2px 0 0 2px !important;
+    gap: 2.5px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-right: none !important;
+}
+
+.sf-solid-swatch-trigger {
+    width: 18px;
+    height: 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sf-bg-subtle, #1e1e24);
+    border: 1px solid var(--sf-border-subtle, rgba(255, 255, 255, 0.08));
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 0 2px 2px 0;
+    cursor: pointer;
+    box-sizing: border-box;
+    position: relative;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sf-solid-swatch-trigger:hover {
+    background: var(--sf-bg-hover, rgba(255, 255, 255, 0.08));
+    border-color: var(--sf-purple-light, #a78bfa);
+}
+
+.sf-solid-swatch-disc {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #8b5cf6;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+.sf-native-color-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Quick Layers: Shape & Type Selector combo */
+.sf-shape-combo-cell {
+    display: flex;
+    align-items: center;
+    height: 19px;
+    width: 100%;
+    min-width: 0;
+    gap: 0;
+    position: relative;
+}
+
+.sf-shape-combo-cell .sf-shape-btn-part {
+    flex: 1;
+    min-width: 0;
+    height: 19px !important;
+    padding: 0 2px 0 4px !important;
+    font-size: 8.5px;
+    font-weight: 500;
+    justify-content: flex-start;
+    border-radius: 2px 0 0 2px !important;
+    gap: 2.5px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-right: none !important;
+}
+
+.sf-shape-select-trigger {
+    width: 18px;
+    height: 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sf-bg-subtle, #1e1e24);
+    border: 1px solid var(--sf-border-subtle, rgba(255, 255, 255, 0.08));
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 0 2px 2px 0;
+    cursor: pointer;
+    box-sizing: border-box;
+    position: relative;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sf-shape-select-trigger:hover {
+    background: var(--sf-bg-hover, rgba(255, 255, 255, 0.08));
+    border-color: var(--sf-purple-light, #a78bfa);
+}
+
+.sf-shape-caret-icon {
+    pointer-events: none;
+    color: #94a3b8;
+}
+
+.sf-shape-native-select {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    background: #141724;
+    color: #f1f5f9;
+}
+.sf-shape-native-select option {
+    background: #141724;
+    color: #f1f5f9;
+}
+
+/* Header Controls in Timeline Actions */
+.sf-timeline-header-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.sf-dir-toggle {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    padding: 1px;
+    height: 14px;
+    box-sizing: border-box;
+    gap: 1px;
+}
+
+.sf-dir-btn {
+    background: transparent;
+    border: none;
+    color: #9ca3af;
+    font-size: 7.5px;
+    font-weight: 600;
+    font-family: inherit;
+    padding: 0 4px;
+    height: 10px;
+    line-height: 10px;
+    border-radius: 1.5px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sf-dir-btn:hover {
+    color: #f1f5f9;
+}
+
+.sf-dir-btn.active {
+    background: rgba(139, 92, 246, 0.35);
+    color: #f1f5f9;
+    border: 1px solid rgba(167, 139, 250, 0.4);
+}
+
+/* Compact Common Timing Control in Timeline Actions Card Header */
+.sf-timing-control-compact {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 0;
+    background: rgba(124, 58, 237, 0.12);
+    border: 1px solid rgba(124, 58, 237, 0.35);
+    border-radius: 4px;
+    padding: 0 4px;
+    height: 18px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.sf-timing-num-input {
+    width: 32px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    color: #f1f5f9;
+    font-size: 10px;
+    font-family: inherit;
+    font-weight: 600;
+    text-align: right;
+    padding: 0 2px 0 0;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.sf-timing-num-input::-webkit-inner-spin-button,
+.sf-timing-num-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.sf-timing-unit-select {
+    height: 18px;
+    background: transparent;
+    border: none;
+    color: #a78bfa;
+    font-size: 9.5px;
+    font-family: inherit;
+    font-weight: 600;
+    padding: 0 10px 0 2px;
+    outline: none;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.sf-timing-unit-select option {
+    background: #141724;
+    color: #f1f5f9;
+}
+
+.sf-quick-color-badge {
+    font-family: var(--sf-font-mono, monospace);
+    font-size: 7.5px;
+    font-weight: 600;
+    color: var(--sf-purple-light, #a78bfa);
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    border-radius: 2px;
+    padding: 0 3px;
+    line-height: 12px;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    flex-shrink: 0;
+    order: 3;
+    transition: all 0.15s ease;
+}
+
+.sf-quick-color-badge:hover {
+    background: rgba(139, 92, 246, 0.25);
+    border-color: var(--sf-purple-light, #a78bfa);
+    color: #fff;
+}
+
+.sf-card-quick-layers .sf-basic-card-label::after {
+    order: 2;
+    margin-right: 4px;
+}
+
+/* ==========================================================================
+   Row 3: Precomp 2x2 & Timeline Nav
+   ========================================================================== */
+.sf-precomp-grid,
+.sf-project-grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(2, 22px);
+    gap: 3px;
+    width: 100%;
+}
+
+.sf-timeline-nav-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+}
+
+.sf-nav-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 22px;
+    gap: 3px;
+    width: 100%;
+}
+
+.sf-nav-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 22px;
+    gap: 3px;
+    width: 100%;
+}
+
+/* Compact Horizontal Timeline Navigation at Very Bottom */
+.sf-card-timeline-bottom {
+    padding: 3px 4px;
+    margin-top: 1px;
+}
+
+.sf-timeline-nav-horizontal {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: 22px;
+    gap: 3px;
+    width: 100%;
+}
+
+/* ==========================================================================
+   Row 4: Timeline Actions (Trims, Timing, and Keyframes)
+   ========================================================================== */
+.sf-actions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+}
+
+.sf-actions-subrow {
+    display: grid;
+    gap: 3px;
+    width: 100%;
+}
+
+.sf-actions-row-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: 22px;
+}
+
+.sf-actions-row-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 22px;
+}
+
+/* ==========================================================================
+   Row 5: Layer Utilities (Subrow 1: 4 Transforms, Subrow 2: 5 FX & Shape Tools)
+   ========================================================================== */
+.sf-utils-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+}
+
+.sf-utils-subrow {
+    display: grid;
+    gap: 3px;
+    width: 100%;
+}
+
+.sf-utils-row-1 {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 22px;
+}
+
+.sf-utils-row-2 {
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: 22px;
+}
+
+.sf-utils-grid .sf-b-btn {
+    height: 22px;
+    width: 100%;
+    padding: 0 2px;
+    font-size: 8px;
+    font-weight: 600;
+    gap: 2.5px;
+    letter-spacing: -0.15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sf-utils-grid .sf-b-btn svg {
+    width: 9.5px !important;
+    height: 9.5px !important;
+    min-width: 9.5px !important;
+    min-height: 9.5px !important;
+    max-width: 9.5px !important;
+    max-height: 9.5px !important;
+    flex-shrink: 0 !important;
+}
+
+/* ==========================================================================
+   Row 6: Easing & Bounce
+   ========================================================================== */
+.sf-easing-sliders {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 3px;
+}
+
+.sf-slider-row {
+    display: grid;
+    grid-template-columns: 20px 1fr 24px;
+    align-items: center;
+    gap: 4px;
+    height: 14px;
+}
+
+.sf-slider-lbl {
+    font-size: 7.5px;
+    font-weight: 700;
+    color: #9ca3af;
+    line-height: 1;
+}
+
+.sf-slider-val {
+    font-size: 7.5px;
+    font-family: var(--sf-font-mono, monospace);
+    color: #c084fc;
+    text-align: right;
+    line-height: 1;
+}
+
+.sf-range-micro {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3px;
+    background: #1c202d;
+    border-radius: 2px;
+    outline: none;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.sf-range-micro::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #8b5cf6;
+    border: 1px solid #c084fc;
+    cursor: pointer;
+    box-shadow: 0 0 3px rgba(139, 92, 246, 0.5);
+    transition: transform 0.1s ease;
+}
+
+.sf-range-micro::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    background: #a78bfa;
+}
+
+.sf-easing-presets-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 17px);
+    gap: 2px;
+}
+
+.sf-chip-btn {
+    height: 17px;
+    font-size: 7.5px;
+    font-weight: 600;
+    padding: 0;
+    background: #131620;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #9ca3af;
+    border-radius: 2px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.12s ease;
+}
+
+.sf-chip-btn:hover {
+    background: #1e2332;
+    color: #ffffff;
+    border-color: rgba(139, 92, 246, 0.4);
+}
+
+.sf-chip-btn:active, .sf-chip-btn.active {
+    background: #7c3aed;
+    border-color: #a78bfa;
+    color: #ffffff;
+}
+
+.sf-chip-btn:focus-visible {
+    box-shadow: 0 0 0 1px #a78bfa;
+}
+
+/* Bounce 5 Presets */
+.sf-bounce-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    height: 100%;
+    justify-content: center;
+}
+
+.sf-bounce-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 20px;
+    gap: 2px;
+}
+
+.sf-bounce-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 20px;
+    gap: 2px;
+}
+
+.sf-bounce-btn {
+    height: 20px;
+    font-size: 8px;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Row 7: Graph Tools & Splitters
+   ========================================================================== */
+.sf-graph-tools-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sf-graph-copypaste-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 20px;
+    gap: 2px;
+}
+
+.sf-graph-tools-grid > .sf-b-btn {
+    height: 20px;
+}
+
+.sf-splitters-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sf-split-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 20px;
+    gap: 2px;
+}
+
+.sf-split-subrow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 18px;
+    gap: 2px;
+    align-items: center;
+}
+
+.sf-split-mode-label {
+    font-size: 7.5px;
+    font-weight: 700;
+    color: #6b7280;
+    text-align: right;
+    padding-right: 4px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    line-height: 18px;
+    user-select: none;
+}
+
+.sf-split-mode-toggle {
+    display: inline-flex;
+    gap: 1px;
+    background: #090a0f;
+    padding: 1px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    height: 18px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sf-mode-pill {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #71717a;
+    font-size: 7.5px;
+    font-weight: 700;
+    padding: 0 2px;
+    border-radius: 2px;
+    cursor: pointer;
+    line-height: 14px;
+    text-align: center;
+    outline: none;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.sf-mode-pill:hover {
+    color: #e4e4e7;
+}
+
+.sf-mode-pill.active {
+    background: #7c3aed;
+    color: #ffffff;
+    box-shadow: 0 0 4px rgba(124, 58, 237, 0.4);
+}
+
+/* ==========================================================================
+   Row 8: Project
+   ========================================================================== */
+.sf-project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 20px;
+    gap: 2px;
+}
+
+/* ==========================================================================
+   Footer (Intentional Compact Status & Environment Strip)
+   ========================================================================== */
+.sf-basic-footer {
+    height: 18px;
+    min-height: 18px;
+    max-height: 18px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #08090f;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 8px;
+    color: #64748b;
+    z-index: 40;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.sf-basic-footer-left {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    line-height: 1;
+}
+
+.sf-footer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 3.5px;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.sf-footer-dot {
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+}
+
+.sf-footer-sep {
+    color: #334155;
+    font-size: 6px;
+}
+
+.sf-footer-edition {
+    color: #a78bfa;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.sf-footer-env {
+    color: #64748b;
+    font-family: var(--sf-font-mono, monospace);
+    font-size: 7.5px;
+    letter-spacing: 0.3px;
+}
+
+.sf-basic-footer-link {
+    color: #c084fc;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 8px;
+    cursor: pointer;
+    transition: color 0.12s ease;
+}
+
+.sf-basic-footer-link:hover {
+    color: #e9d5ff;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Popovers (Number Counter, Custom Speed, Pro Modal)
+   ========================================================================== */
+.sf-basic-popover {
+    position: absolute;
+    bottom: 22px;
+    left: 8px;
+    right: 8px;
+    background: #131620;
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    border-radius: 5px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 12px rgba(124, 58, 237, 0.15);
+    padding: 8px;
+    z-index: 1000;
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sf-basic-popover.open {
+    display: flex;
+    animation: sfBasicPopFadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sfBasicPopFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sf-popover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding-bottom: 4px;
+}
+
+.sf-popover-close {
+    background: transparent;
+    border: none;
+    color: #8b90a0;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    padding: 0 2px;
+}
+
+.sf-popover-close:hover {
+    color: #ffffff;
+}
+
+.sf-popover-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+}
+
+.sf-pop-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sf-pop-field label {
+    font-size: 7.5px;
+    font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase;
+}
+
+.sf-pop-input {
+    height: 20px;
+    background: #090b10;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    color: #ffffff;
+    padding: 0 5px;
+    font-size: 9px;
+    font-family: inherit;
+    outline: none;
+}
+
+.sf-pop-input:focus {
+    border-color: #8b5cf6;
+}
+
+.sf-pop-checkbox-row {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 8.5px;
+    color: #d1d5db;
+    margin-top: 2px;
+}
+
+.sf-pop-checkbox-row input {
+    cursor: pointer;
+    accent-color: #7c3aed;
+}
+
+/* Modern Compact Color Picker Popover */
+.sf-color-picker-popover {
+    max-width: 250px;
+    margin: 0 auto;
+    bottom: 24px;
+    padding: 8px 10px;
+    gap: 7px;
+}
+
+.sf-cp-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sf-cp-spectrum-wrap {
+    position: relative;
+    width: 100%;
+    height: 110px;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: crosshair;
+    user-select: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sf-cp-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.sf-cp-cursor {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.8), inset 0 0 2px rgba(0, 0, 0, 0.5);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    top: 25%;
+    left: 60%;
+}
+
+.sf-cp-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 14px;
+}
+
+.sf-cp-slider-lbl {
+    font-size: 7.5px;
+    font-weight: 700;
+    color: #9ca3af;
+    width: 26px;
+    letter-spacing: 0.5px;
+}
+
+.sf-cp-range {
+    flex: 1;
+    height: 8px;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 4px;
+    outline: none;
+    cursor: pointer;
+    background: #2a2d3d;
+    margin: 0;
+}
+
+.sf-cp-hue-slider {
+    background: linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%);
+}
+
+.sf-cp-alpha-slider {
+    background: linear-gradient(to right, transparent, #8b5cf6);
+}
+
+.sf-cp-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1.5px solid #7c3aed;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+}
+
+.sf-cp-alpha-text {
+    font-size: 8px;
+    color: #d1d5db;
+    width: 28px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.sf-cp-preview-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 0;
+}
+
+.sf-cp-preview-chips {
+    display: flex;
+    width: 44px;
+    height: 18px;
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    flex-shrink: 0;
+}
+
+.sf-cp-preview-chip {
+    flex: 1;
+    height: 100%;
+}
+
+.sf-cp-current {
+    background: #8b5cf6;
+}
+
+.sf-cp-new {
+    background: #8b5cf6;
+}
+
+.sf-cp-presets {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.sf-cp-preset-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.sf-cp-preset-dot:hover {
+    transform: scale(1.2);
+    border-color: #ffffff;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+.sf-cp-inputs-row {
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+}
+
+.sf-cp-hex-group {
+    flex: 1.1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sf-cp-rgb-group {
+    flex: 1.9;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sf-cp-rgb-fields {
+    display: flex;
+    gap: 3px;
+}
+
+.sf-cp-input-group label {
+    font-size: 7.5px;
+    font-weight: 700;
+    color: #9ca3af;
+    letter-spacing: 0.5px;
+}
+
+.sf-cp-hex-input {
+    text-transform: uppercase;
+    font-family: monospace;
+    font-size: 9px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.sf-cp-num-input {
+    width: 100%;
+    text-align: center;
+    font-family: monospace;
+    font-size: 9px;
+    padding: 0 1px;
+}
+
+.sf-cp-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.sf-cp-btn-cancel {
+    flex: 1;
+    height: 22px;
+    background: #1f2330;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #9ca3af;
+    font-size: 9px;
+    border-radius: 3px;
+}
+
+.sf-cp-btn-cancel:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.sf-cp-btn-apply {
+    flex: 1.4;
+    height: 22px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Tooltips
+   ========================================================================== */
+#sf-tooltip-portal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    padding: 3px 6px;
+    background: #181b26;
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    border-radius: 3px;
+    color: #f3f4f6;
+    font-size: 9px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(2px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+}
+
+#sf-tooltip-portal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+/* Narrow AE Panel Adaptation (<= 300px) */
+@media (max-width: 300px) {
+    .sf-basic-cockpit {
+        padding: 2px 3px;
+        gap: 2px;
+    }
+    .sf-basic-card {
+        padding: 2px 3px 3px 3px;
+    }
+    .sf-b-btn {
+        font-size: 8.5px;
+        padding: 0 2px;
+        gap: 2px;
+    }
+    .sf-top-deck-3col,
+    .anchor-align-container,
+    .sf-basic-row-2col,
+    .sf-basic-row-top {
+        grid-template-columns: minmax(68px, 0.75fr) minmax(116px, 1.35fr) minmax(102px, 1.25fr);
+        gap: 3px;
+    }
+    .sf-card-anchor .sf-anchor-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: repeat(3, 19px);
+        gap: 1.5px;
+    }
+    .sf-card-anchor .sf-anchor-btn {
+        width: 100%;
+        height: 19px;
+        font-size: 9px;
+    }
+    .sf-anchor-center-bar {
+        height: 18px;
+        min-height: 18px;
+        font-size: 7.5px;
+    }
+    .sf-card-align .sf-align-grid {
+        grid-template-rows: repeat(2, 19px);
+        gap: 2px;
+    }
+    .sf-card-align .sf-align-btn {
+        height: 19px;
+        font-size: 8px;
+        padding: 0 1px;
+        gap: 2px;
+    }
+    .sf-card-align .sf-align-btn svg {
+        width: 9px !important;
+        height: 9px !important;
+    }
+    .sf-transform-2x2,
+    .sf-transform-3col,
+    .sf-transform-utils-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: 18px;
+        gap: 2px;
+        margin-top: 0;
+    }
+    .sf-transform-2x2 .sf-b-btn,
+    .sf-transform-3col .sf-b-btn,
+    .sf-transform-utils-grid .sf-b-btn {
+        height: 18px;
+        font-size: 7.5px;
+        padding: 0 1px;
+    }
+    .sf-layers-deck-grid,
+    .sf-layers-grid {
+        grid-template-rows: repeat(5, 19px) !important;
+        gap: 2px !important;
+    }
+    .sf-layers-deck-grid .sf-b-btn,
+    .sf-layers-grid .sf-b-btn {
+        height: 19px;
+        font-size: 8px;
+        padding: 0 2px;
+    }
+    .sf-align-brand-signature .sf-sig-main {
+        font-size: 7px;
+        letter-spacing: 0.6px;
+    }
+    .sf-align-brand-signature .sf-sig-sub {
+        font-size: 6px;
+    }
+}
+
+/* Ultra-Narrow AE Panel Adaptation (<= 250px) */
+@media (max-width: 250px) {
+    .sf-basic-header {
+        padding: 0 4px;
+    }
+    .sf-basic-badge-basic {
+        display: none;
+    }
+    .sf-basic-status-indicator #host-status-text {
+        display: none;
+    }
+    .sf-align-brand-signature .sf-sig-sub {
+        display: none;
+    }
+    .sf-top-deck-3col,
+    .anchor-align-container,
+    .sf-basic-row-top {
+        grid-template-columns: 1fr !important;
+    }
+    .sf-transform-utils-grid,
+    .sf-transform-3col {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: 18px;
+    }
+}
+
+/* Extremely Narrow AE Panel Adaptation (<= 190px) */
+@media (max-width: 190px) {
+    .sf-top-deck-3col,
+    .anchor-align-container,
+    .sf-basic-row-2col,
+    .sf-basic-row-top {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Wide Panel Graceful Layout (>= 400px) */
+@media (min-width: 400px) {
+    .sf-basic-cockpit {
+        padding: 3px 6px;
+        gap: 3px;
+    }
+    .sf-align-brand-signature .sf-sig-main {
+        letter-spacing: 1px;
+    }
+}
+
+/* ==========================================================================
+   Toast Notification In-Panel Slot (Dedicated Inline Layout Below Nav Buttons)
+   ========================================================================== */
+.sf-timeline-status-inline {
+    width: 100% !important;
+    min-height: 20px !important;
+    margin-top: 3px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+#notification-center {
+    position: relative;
+    width: 100%;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    padding: 0 4px;
+    background: transparent;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+#notification-center:empty {
+    display: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: 0 !important;
+}
+
+.sf-toast {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2.5px 8px;
+    margin: 0;
+    background-color: #17122b;
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-left: 3px solid var(--sf-purple, #8b5cf6);
+    border-radius: 3px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    font-size: 9.5px;
+    color: #f3f0ff;
+    pointer-events: auto;
+    position: relative;
+    z-index: 1001;
+    opacity: 0;
+    transform: translateY(2px);
+    transition: opacity 140ms cubic-bezier(0.16, 1, 0.3, 1), transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sf-toast.sf-toast-visible {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sf-toast-text {
+    flex: 1;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.25;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+}
+
+.sf-toast-close {
+    background: transparent;
+    border: none;
+    color: #a78bfa;
+    cursor: pointer !important;
+    font-size: 13px;
+    line-height: 1;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.75;
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 1002 !important;
+    user-select: none;
+    transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.sf-toast-close:hover {
+    opacity: 1;
+    color: #ffffff;
+}
+
+.sf-toast-success {
+    background-color: #121f1d;
+    border-color: rgba(16, 185, 129, 0.3);
+    border-left-color: #10b981;
+    color: #ecfdf5;
+}
+
+.sf-toast-warning {
+    background-color: #241c10;
+    border-color: rgba(245, 158, 11, 0.3);
+    border-left-color: #f59e0b;
+    color: #fffbeb;
+}
+
+.sf-toast-error {
+    background-color: #241217;
+    border-color: rgba(239, 68, 68, 0.3);
+    border-left-color: #ef4444;
+    color: #fef2f2;
+}
+
+.sf-toast-info {
+    background-color: #17122b;
+    border-color: rgba(139, 92, 246, 0.3);
+    border-left-color: #8b5cf6;
+    color: #f3f0ff;
+}
+
+/* ==========================================================================
+   First Launch Welcome Gate & Support Modal
+   ========================================================================== */
+.sf-welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #08090e;
+    background: radial-gradient(circle at 50% 32%, rgba(124, 58, 237, 0.09) 0%, rgba(8, 9, 14, 0.98) 72%);
+    z-index: 999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+.sf-gate-active .sf-welcome-overlay {
+    display: flex !important;
+}
+
+.sf-welcome-card {
+    background: #0c0e15;
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    border-radius: 6px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85), 0 0 1px 1px rgba(255, 255, 255, 0.05);
+    width: 100%;
+    max-width: 270px;
+    padding: 16px 14px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 9px;
+    animation: sfWelcomeEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sfWelcomeEnter {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.sf-welcome-toolkit-tag {
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: #a78bfa;
+    text-transform: uppercase;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    padding: 2px 7px;
+    border-radius: 9999px;
+    margin-bottom: 2px;
+}
+
+.sf-welcome-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.sf-welcome-logo-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(124, 58, 237, 0.08) 100%);
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 16px rgba(124, 58, 237, 0.25);
+}
+
+.sf-welcome-icon {
+    width: 16px;
+    height: 16px;
+    color: #c084fc;
+}
+
+.sf-welcome-brand-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+}
+
+.sf-welcome-brand-name {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.sf-welcome-brand-sub {
+    font-size: 8.5px;
+    font-weight: 500;
+    color: #71717a;
+    letter-spacing: 0.4px;
+}
+
+.sf-welcome-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+}
+
+.sf-welcome-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #f4f4f5;
+    margin: 0;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+.sf-welcome-subtitle {
+    font-size: 9px;
+    color: #9ca3af;
+    margin: 0;
+    line-height: 1.35;
+}
+
+.sf-welcome-divider {
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.35), transparent);
+    margin: 4px 0;
+}
+
+.sf-welcome-support-prompt {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #c084fc;
+    margin: 0;
+}
+
+.sf-welcome-desc {
+    font-size: 8.5px;
+    color: #9ca3af;
+    line-height: 1.35;
+    margin: 0;
+}
+
+.sf-welcome-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    margin-top: 3px;
+}
+
+.sf-welcome-btn-sub {
+    height: 26px;
+    background: #b91c1c;
+    border: 1px solid #ef4444;
+    border-radius: 3px;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    transition: all 0.12s ease;
+    box-shadow: 0 1px 6px rgba(185, 28, 28, 0.4);
+}
+
+.sf-welcome-btn-sub:hover {
+    background: #dc2626;
+    border-color: #f87171;
+    box-shadow: 0 2px 10px rgba(220, 38, 38, 0.5);
+    transform: translateY(-0.5px);
+}
+
+.sf-welcome-btn-sub:active {
+    background: #991b1b;
+    transform: translateY(0.5px);
+}
+
+.sf-welcome-btn-continue {
+    height: 24px;
+    background: #151822;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 3px;
+    color: #f4f4f5;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.12s ease;
+}
+
+.sf-welcome-btn-continue:hover {
+    background: #7c3aed;
+    border-color: #a78bfa;
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.4);
+}
+
+.sf-welcome-btn-continue:active {
+    background: #6d28d9;
+    transform: translateY(0.5px);
+}
+
+/* ==========================================================================
+   EXACT REFERENCE RESTORATION OVERRIDES (Pixel-Matched to media screenshot)
+   ========================================================================== */
+
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 240px;
+    height: 100% !important;
+    overflow: hidden !important;
+    background-color: #08070e !important;
+    color: #f4f4f5 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif !important;
+    font-size: 11px !important;
+    box-sizing: border-box !important;
+}
+
+*, *:before, *:after {
+    box-sizing: border-box !important;
+}
+
+.sf-basic-app {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 240px !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+    background-color: #08070e !important;
+    position: relative !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* --- HEADER --- */
+.sf-basic-header {
+    height: 26px !important;
+    min-height: 26px !important;
+    max-height: 26px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 6px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background: #0b0914 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+    z-index: 50 !important;
+    box-sizing: border-box !important;
+}
+
+.sf-basic-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 3.5px !important;
+    flex-shrink: 0 !important;
+}
+
+.sf-brand-logo-icon {
+    width: 15px !important;
+    height: 15px !important;
+    background: #110d22 !important;
+    border: 1px solid rgba(139, 92, 246, 0.4) !important;
+    border-radius: 3px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+}
+
+.sf-brand-title {
+    font-size: 9.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.6px !important;
+    color: #ffffff !important;
+    text-transform: uppercase !important;
+    line-height: 1 !important;
+}
+
+.sf-basic-badge-meta {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+    background: rgba(139, 92, 246, 0.12) !important;
+    border: 1px solid rgba(139, 92, 246, 0.35) !important;
+    padding: 0.5px 3px !important;
+    border-radius: 2.5px !important;
+    font-size: 6.5px !important;
+    line-height: 1 !important;
+    flex-shrink: 0 !important;
+}
+
+.sf-basic-badge-meta .sf-basic-badge-basic {
+    color: #c084fc !important;
+    font-weight: 700 !important;
+}
+
+.sf-basic-badge-meta .sf-badge-sep {
+    color: #7c3aed !important;
+    font-size: 5.5px !important;
+}
+
+.sf-basic-badge-meta .sf-basic-badge-ver {
+    color: #9ca3af !important;
+    font-weight: 600 !important;
+}
+
+.sf-align-brand-signature {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    margin: 0 0 0 6px !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+}
+
+.sf-align-brand-signature .sf-sig-main {
+    font-size: 6.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.6px !important;
+    color: #9ca3af !important;
+    text-transform: uppercase !important;
+    line-height: 1 !important;
+}
+
+.sf-align-brand-signature .sf-sig-sub {
+    font-size: 5.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.2px !important;
+    color: #6b7280 !important;
+    line-height: 1 !important;
+}
+
+.sf-basic-header-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+}
+
+.sf-basic-status-indicator {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 3.5px !important;
+    font-size: 7.5px !important;
+    font-weight: 600 !important;
+    color: #34d399 !important;
+    background: rgba(16, 185, 129, 0.08) !important;
+    border: 1px solid rgba(16, 185, 129, 0.25) !important;
+    border-radius: 10px !important;
+    padding: 1px 5px !important;
+    letter-spacing: 0.2px !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+}
+
+.sf-status-dot {
+    width: 4.5px !important;
+    height: 4.5px !important;
+    border-radius: 50% !important;
+    background-color: #10b981 !important;
+    box-shadow: 0 0 4px #10b981 !important;
+    flex-shrink: 0 !important;
+}
+
+.sf-basic-pro-badge {
+    font-size: 7.5px !important;
+    font-weight: 700 !important;
+    color: #c084fc !important;
+    background: rgba(124, 58, 237, 0.15) !important;
+    border: 1px solid #7c3aed !important;
+    padding: 1px 5px !important;
+    border-radius: 2.5px !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+}
+
+.sf-basic-header-btn {
+    background: transparent !important;
+    border: none !important;
+    color: #9ca3af !important;
+    cursor: pointer !important;
+    padding: 1px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 2px !important;
+    flex-shrink: 0 !important;
+}
+
+.sf-basic-header-btn svg {
+    width: 12px !important;
+    height: 12px !important;
+}
+
+/* --- MAIN COCKPIT --- */
+.sf-basic-cockpit {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    padding: 3px 5px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
+}
+
+.sf-basic-cockpit::-webkit-scrollbar {
+    width: 4px !important;
+    height: 4px !important;
+    display: block !important;
+}
+
+.sf-basic-cockpit::-webkit-scrollbar-track {
+    background: rgba(11, 9, 20, 0.6) !important;
+}
+
+.sf-basic-cockpit::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.35) !important;
+    border-radius: 2px !important;
+}
+
+.sf-basic-cockpit::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.7) !important;
+}
+
+/* --- CARDS & LABELS --- */
+.sf-basic-card {
+    background: #0c0a14 !important;
+    border: 1px solid rgba(139, 92, 246, 0.12) !important;
+    border-radius: 3px !important;
+    padding: 3px 4px 4px 4px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35) !important;
+}
+
+.sf-basic-card-label {
+    display: flex !important;
+    align-items: center !important;
+    font-size: 7.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.75px !important;
+    color: #8f92a9 !important;
+    text-transform: uppercase !important;
+    margin-bottom: 2.5px !important;
+    line-height: 1 !important;
+    min-height: 12px !important;
+    position: relative !important;
+    width: 100% !important;
+}
+
+.sf-basic-card-label > span:first-child {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 3px !important;
+    flex-shrink: 0 !important;
+}
+
+.sf-basic-card-label > span:first-child::before {
+    content: '✦' !important;
+    font-size: 7px !important;
+    color: #a855f7 !important;
+    line-height: 1 !important;
+}
+
+.sf-basic-card-label::after {
+    content: '' !important;
+    flex: 1 !important;
+    height: 1px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    margin: 0 5px !important;
+}
+
+/* --- BUTTONS GENERAL --- */
+.sf-b-btn {
+    height: 20px !important;
+    background: #131122 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 2px !important;
+    color: #d1d5db !important;
+    font-size: 7.5px !important;
+    font-weight: 500 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    cursor: pointer !important;
+    padding: 0 4px !important;
+    box-sizing: border-box !important;
+    transition: background 0.1s, border-color 0.1s, color 0.1s !important;
+    user-select: none !important;
+    min-width: 0 !important;
+}
+
+.sf-b-btn:hover {
+    background: #1d1933 !important;
+    border-color: rgba(139, 92, 246, 0.35) !important;
+    color: #ffffff !important;
+}
+
+.sf-b-btn svg {
+    width: 10px !important;
+    height: 10px !important;
+    flex-shrink: 0 !important;
+}
+
+/* --- ROW 1: TOP DECK 3-COL --- */
+.sf-top-deck-3col {
+    display: grid !important;
+    grid-template-columns: minmax(76px, 0.72fr) minmax(126px, 1.32fr) minmax(110px, 1.25fr) !important;
+    gap: 3.5px !important;
+    width: 100% !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+}
+
+.sf-deck-col-stacked {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    height: 100% !important;
+    justify-content: space-between !important;
+    min-width: 0 !important;
+}
+
+/* ANCHOR */
+.sf-card-anchor {
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+}
+
+.sf-anchor-col-body {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    flex: 1 !important;
+    justify-content: space-between !important;
+}
+
+.sf-anchor-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 2px !important;
+    width: 100% !important;
+}
+
+.sf-anchor-btn {
+    height: 22px !important;
+    background: #131122 !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    border-radius: 2px !important;
+    color: #9ca3af !important;
+    font-size: 9px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+}
+
+.sf-anchor-btn:hover {
+    background: #1d1933 !important;
+    color: #ffffff !important;
+}
+
+.sf-anchor-btn.sf-anchor-center.active {
+    background: #7c3aed !important;
+    border-color: #8b5cf6 !important;
+    color: #ffffff !important;
+    font-size: 7px !important;
+    box-shadow: 0 0 6px rgba(124, 58, 237, 0.6) !important;
+}
+
+.sf-anchor-center-bar {
+    width: 100% !important;
+    height: 17px !important;
+    background: rgba(124, 58, 237, 0.1) !important;
+    border: 1px solid rgba(124, 58, 237, 0.35) !important;
+    color: #c084fc !important;
+    font-size: 7.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    border-radius: 2px !important;
+    cursor: pointer !important;
+}
+
+.sf-anchor-center-bar:hover {
+    background: rgba(124, 58, 237, 0.22) !important;
+    color: #ffffff !important;
+}
+
+/* ALIGN */
+.sf-card-align {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+}
+
+.sf-align-target-toggle {
+    display: inline-flex !important;
+    background: #0e0c18 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 2px !important;
+    padding: 1px !important;
+    gap: 1px !important;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+}
+
+.sf-target-pill {
+    height: 12px !important;
+    font-size: 6.5px !important;
+    font-weight: 700 !important;
+    padding: 0 4px !important;
+    border: none !important;
+    background: transparent !important;
+    color: #9ca3af !important;
+    border-radius: 1.5px !important;
+    cursor: pointer !important;
+    line-height: 1 !important;
+}
+
+.sf-target-pill.active {
+    background: #7c3aed !important;
+    color: #ffffff !important;
+}
+
+.sf-align-grid-3x3 {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 2px !important;
+    width: 100% !important;
+}
+
+.sf-align-grid-3x3 .sf-b-btn {
+    height: 18px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+}
+
+/* ANIMATION */
+.sf-card-animation {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+}
+
+.sf-anim-row-icons {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2px !important;
+}
+
+.sf-anim-row-icons .sf-b-btn {
+    height: 18px !important;
+}
+
+.sf-btn-counter {
+    height: 18px !important;
+    width: 100% !important;
+    background: #151226 !important;
+    border: 1px solid rgba(124, 58, 237, 0.3) !important;
+    color: #c084fc !important;
+    font-size: 7.5px !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    border-radius: 2px !important;
+    margin-top: 1px !important;
+}
+
+.sf-hash-prefix {
+    color: #a855f7 !important;
+}
+
+/* PRECOMP */
+.sf-card-precomp {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+}
+
+.sf-precomp-grid-2x2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2px !important;
+    width: 100% !important;
+}
+
+.sf-precomp-grid-2x2 .sf-b-btn {
+    height: 18px !important;
+    font-size: 7.5px !important;
+    padding: 0 3px !important;
+    justify-content: flex-start !important;
+    gap: 2px !important;
+}
+
+/* SPLITTERS */
+.sf-card-splitters {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+}
+
+.sf-splitters-row-icons {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2px !important;
+}
+
+.sf-splitters-row-icons .sf-b-btn {
+    height: 18px !important;
+}
+
+.sf-split-mode-toggle-full {
+    display: flex !important;
+    width: 100% !important;
+    background: #0e0c18 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 2px !important;
+    padding: 1px !important;
+    gap: 1px !important;
+    margin-top: 1px !important;
+}
+
+.sf-mode-pill {
+    flex: 1 !important;
+    height: 14px !important;
+    font-size: 7px !important;
+    font-weight: 700 !important;
+    border: none !important;
+    background: transparent !important;
+    color: #9ca3af !important;
+    border-radius: 1.5px !important;
+    cursor: pointer !important;
+    text-align: center !important;
+    line-height: 14px !important;
+    padding: 0 !important;
+}
+
+.sf-mode-pill.active {
+    background: #7c3aed !important;
+    color: #ffffff !important;
+}
+
+/* --- ROW 2: QUICK LAYERS --- */
+.sf-card-quick-layers-full {
+    width: 100% !important;
+}
+
+.sf-card-quick-layers-full .sf-basic-card-label::after {
+    margin-right: 6px !important;
+}
+
+.sf-quick-color-badge {
+    font-size: 7px !important;
+    font-weight: 700 !important;
+    color: #c084fc !important;
+    background: rgba(139, 92, 246, 0.15) !important;
+    border: 1px solid rgba(139, 92, 246, 0.4) !important;
+    padding: 1px 4px !important;
+    border-radius: 2px !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    line-height: 1 !important;
+}
+
+.sf-quick-layers-grid-5x2 {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 2.5px !important;
+    width: 100% !important;
+}
+
+.sf-quick-layers-grid-5x2 .sf-b-btn {
+    height: 20px !important;
+    font-size: 7.5px !important;
+    padding: 0 3px !important;
+    justify-content: flex-start !important;
+    gap: 3px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+.sf-solid-combo-cell {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+.sf-solid-btn-part {
+    flex: 1 !important;
+    height: 20px !important;
+    font-size: 7.5px !important;
+    padding: 0 3px !important;
+    justify-content: flex-start !important;
+    gap: 3px !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-right: none !important;
+}
+
+.sf-solid-swatch-trigger {
+    width: 18px !important;
+    height: 20px !important;
+    background: #131122 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-top-right-radius: 2px !important;
+    border-bottom-right-radius: 2px !important;
+    display: flex !align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    position: relative !important;
+    flex-shrink: 0 !important;
+}
+
+.sf-solid-swatch-disc {
+    width: 9px !important;
+    height: 9px !important;
+    border-radius: 2px !important;
+    background: #8B5CF6;
+    border: 1px solid rgba(255,255,255,0.2) !important;
+}
+
+.sf-shape-combo-cell {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+.sf-shape-btn-part {
+    flex: 1 !important;
+    height: 20px !important;
+    font-size: 7.5px !important;
+    padding: 0 3px !important;
+    justify-content: flex-start !important;
+    gap: 3px !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-right: none !important;
+}
+
+.sf-shape-select-trigger {
+    width: 14px !important;
+    height: 20px !important;
+    background: #131122 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-top-right-radius: 2px !important;
+    border-bottom-right-radius: 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    position: relative !important;
+    flex-shrink: 0 !important;
+}
+
+.sf-shape-caret-icon {
+    width: 6px !important;
+    height: 6px !important;
+    stroke: #9ca3af !important;
+    stroke-width: 2.5 !important;
+    fill: none !important;
+    pointer-events: none !important;
+}
+
+.sf-shape-native-select {
+    position: absolute !important;
+    inset: 0 !important;
+    opacity: 0 !important;
+    cursor: pointer !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.sf-btn-3d {
+    border: 1px solid #7c3aed !important;
+    color: #e9d5ff !important;
+    background: rgba(124, 58, 237, 0.14) !important;
+}
+
+/* --- ROW 3: COMP & PROJECT --- */
+.sf-basic-row-equal {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 3.5px !important;
+    width: 100% !important;
+}
+
+.sf-comp-row {
+    display: grid !important;
+    grid-template-columns: 1.1fr 1.1fr 1fr 0.9fr !important;
+    gap: 2px !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+.sf-select-wrap {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.sf-compact-select {
+    width: 100% !important;
+    height: 20px !important;
+    background: #131122 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 2px !important;
+    color: #d1d5db !important;
+    font-size: 8px !important;
+    font-weight: 500 !important;
+    padding: 0 12px 0 4px !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    cursor: pointer !important;
+    outline: none !important;
+}
+
+.sf-select-caret {
+    position: absolute !important;
+    right: 3px !important;
+    pointer-events: none !important;
+    width: 6px !important;
+    height: 6px !important;
+    stroke: #9ca3af !important;
+    stroke-width: 2.5 !important;
+    fill: none !important;
+}
+
+#btn-comp-apply {
+    background: #7c3aed !important;
+    border: 1px solid #8b5cf6 !important;
+    color: #ffffff !important;
+    font-size: 8px !important;
+    font-weight: 700 !important;
+    height: 20px !important;
+    padding: 0 4px !important;
+    border-radius: 2px !important;
+    flex-shrink: 0 !important;
+    justify-content: center !important;
+}
+
+#btn-comp-new {
+    height: 20px !important;
+    font-size: 8px !important;
+    padding: 0 4px !important;
+    border-radius: 2px !important;
+    flex-shrink: 0 !important;
+    justify-content: center !important;
+}
+
+.sf-project-icon-row {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 2px !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+.sf-project-icon-row .sf-b-btn {
+    height: 20px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    width: 100% !important;
+}
+
+#btn-delete-unused {
+    border-color: rgba(239, 68, 68, 0.35) !important;
+    color: #f87171 !important;
+}
+
+/* --- ROW 4: TIMELINE ACTIONS --- */
+.sf-card-timeline {
+    width: 100% !important;
+}
+
+.sf-timeline-header-controls {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+}
+
+.sf-dir-toggle {
+    display: inline-flex !important;
+    background: #0e0c18 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 2px !important;
+    padding: 1px !important;
+    gap: 1px !important;
+}
+
+.sf-dir-btn {
+    height: 12px !important;
+    width: 14px !important;
+    font-size: 7.5px !important;
+    border: none !important;
+    background: transparent !important;
+    color: #9ca3af !important;
+    border-radius: 1.5px !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+}
+
+.sf-dir-btn.active {
+    background: #7c3aed !important;
+    color: #ffffff !important;
+}
+
+.sf-timing-control-compact {
+    display: inline-flex !important;
+    align-items: center !important;
+    background: rgba(124, 58, 237, 0.12) !important;
+    border: 1px solid rgba(124, 58, 237, 0.35) !important;
+    border-radius: 4px !important;
+    padding: 0 4px !important;
+    height: 18px !important;
+    position: relative !important;
+    gap: 4px !important;
+    box-sizing: border-box !important;
+}
+
+.sf-timing-input {
+    width: 34px !important;
+    min-width: 30px !important;
+    border: none !important;
+    background: transparent !important;
+    color: #c084fc !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    text-align: right !important;
+    outline: none !important;
+    padding: 0 2px 0 0 !important;
+    -moz-appearance: textfield !important;
+    line-height: 18px !important;
+    box-sizing: border-box !important;
+}
+
+.sf-timing-input::-webkit-outer-spin-button,
+.sf-timing-input::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+}
+
+.sf-timing-unit-select {
+    border: none !important;
+    background: transparent !important;
+    color: #c084fc !important;
+    font-size: 9.5px !important;
+    font-weight: 600 !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    cursor: pointer !important;
+    padding: 0 10px 0 2px !important;
+    outline: none !important;
+    line-height: 18px !important;
+    height: 18px !important;
+    box-sizing: border-box !important;
+}
+
+.sf-timing-control-compact .sf-select-caret {
+    width: 6px !important;
+    height: 6px !important;
+    stroke: #c084fc !important;
+    stroke-width: 2.2 !important;
+    fill: none !important;
+    position: absolute !important;
+    right: 4px !important;
+    pointer-events: none !important;
+}
+
+.sf-timeline-actions-row-10 {
+    display: grid !important;
+    grid-template-columns: repeat(10, minmax(0, 1fr)) !important;
+    gap: 2px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.sf-timeline-actions-row-10 .sf-b-btn {
+    height: 20px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.sf-btn-key-purple {
+    background: #7c3aed !important;
+    border-color: #8b5cf6 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 6px rgba(124, 58, 237, 0.4) !important;
+}
+
+.sf-btn-key-purple svg {
+    fill: #ffffff !important;
+}
+
+.sf-btn-key-red {
+    border-color: rgba(239, 68, 68, 0.4) !important;
+    color: #ef4444 !important;
+}
+
+/* --- ROW 5: LAYER UTILITIES --- */
+.sf-layer-utils-row-9 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.45fr) minmax(0, 1.45fr) repeat(3, minmax(0, 1fr)) !important;
+    gap: 2px !important;
+    align-items: center !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.sf-layer-utils-row-9 .sf-icon-btn {
+    height: 20px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.sf-btn-copy-fx,
+.sf-btn-paste-fx {
+    height: 20px !important;
+    font-size: 7.5px !important;
+    font-weight: 700 !important;
+    color: #e9d5ff !important;
+    background: rgba(124, 58, 237, 0.12) !important;
+    border: 1px solid #7c3aed !important;
+    border-radius: 2px !important;
+    padding: 0 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+.sf-btn-copy-fx:hover,
+.sf-btn-paste-fx:hover {
+    background: rgba(124, 58, 237, 0.25) !important;
+    color: #ffffff !important;
+}
+
+.sf-layer-utils-row-9 .sf-btn-danger {
+    border-color: rgba(239, 68, 68, 0.35) !important;
+    color: #f87171 !important;
+}
+
+/* --- ROW 6: EASING & BOUNCE --- */
+.sf-card-easing {
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2.5px !important;
+}
+
+.sf-ease-controls {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2.5px !important;
+    width: 100% !important;
+}
+
+.sf-ease-slider-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    width: 100% !important;
+}
+
+.sf-ease-lbl {
+    width: 18px !important;
+    font-size: 7.5px !important;
+    font-weight: 700 !important;
+    color: #9ca3af !important;
+    flex-shrink: 0 !important;
+}
+
+.sf-range-slider {
+    flex: 1 !important;
+    height: 3px !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    background: #241d3b !important;
+    border-radius: 2px !important;
+    outline: none !important;
+    cursor: pointer !important;
+}
+
+.sf-range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 9px !important;
+    height: 9px !important;
+    border-radius: 50% !important;
+    background: #a855f7 !important;
+    border: 1.5px solid #ffffff !important;
+    box-shadow: 0 0 5px rgba(168, 85, 247, 0.8) !important;
+    cursor: pointer !important;
+}
+
+.sf-ease-val {
+    min-width: 24px !important;
+    text-align: center !important;
+    font-size: 7px !important;
+    font-weight: 700 !important;
+    color: #c084fc !important;
+    background: rgba(124, 58, 237, 0.15) !important;
+    border: 1px solid rgba(124, 58, 237, 0.3) !important;
+    border-radius: 2px !important;
+    padding: 0.5px 3px !important;
+    line-height: 1 !important;
+    flex-shrink: 0 !important;
+}
+
+.sf-ease-presets-grid-4x2 {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 2px !important;
+    width: 100% !important;
+    margin-top: 1px !important;
+}
+
+.sf-ease-preset-btn {
+    height: 16px !important;
+    font-size: 7px !important;
+    font-weight: 700 !important;
+    background: #131122 !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    color: #9ca3af !important;
+    border-radius: 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    width: 100% !important;
+}
+
+.sf-ease-preset-btn:hover {
+    background: #1c1833 !important;
+    color: #ffffff !important;
+    border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+/* Remove Expressions Action Button (Inside Bounce Card) */
+.sf-btn-remove-expr {
+    width: 100% !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    font-size: 7.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
+    text-transform: uppercase !important;
+    background: #151326 !important;
+    border: 1px solid rgba(139, 92, 246, 0.22) !important;
+    color: #c4b5fd !important;
+    border-radius: 3px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    cursor: pointer !important;
+    padding: 0 4px !important;
+    box-sizing: border-box !important;
+    margin: 1px 0 2px 0 !important;
+    transition: all 0.15s ease !important;
+}
+
+.sf-btn-remove-expr:hover {
+    background: #231c3d !important;
+    color: #ffffff !important;
+    border-color: rgba(139, 92, 246, 0.45) !important;
+    box-shadow: 0 0 6px rgba(139, 92, 246, 0.25) !important;
+}
+
+.sf-btn-remove-expr-icon {
+    width: 9px !important;
+    height: 9px !important;
+    stroke: currentColor !important;
+}
+
+.sf-card-bounce {
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2.5px !important;
+    justify-content: space-between !important;
+}
+
+.sf-bounce-presets-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    width: 100% !important;
+    margin-top: auto !important;
+}
+
+.sf-bounce-row-1 {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 2px !important;
+    width: 100% !important;
+}
+
+.sf-bounce-row-2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 2px !important;
+    width: 100% !important;
+}
+
+.sf-bounce-btn {
+    height: 18px !important;
+    font-size: 7.5px !important;
+    font-weight: 600 !important;
+    background: #131122 !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    color: #d1d5db !important;
+    border-radius: 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    cursor: pointer !important;
+    padding: 0 2px !important;
+    width: 100% !important;
+}
+
+.sf-bounce-btn:hover {
+    background: #1c1833 !important;
+    color: #ffffff !important;
+}
+
+.sf-bounce-btn.active {
+    background: #7c3aed !important;
+    border-color: #8b5cf6 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 8px rgba(124, 58, 237, 0.5) !important;
+}
+
+/* --- ROW 7: BOTTOM CONTROLS --- */
+.sf-card-bottom-nav {
+    width: 100% !important;
+    padding: 2px 4px !important;
+}
+
+.sf-bottom-nav-row {
+    display: grid !important;
+    grid-template-columns: 1.15fr 1fr 1fr 1fr 1.15fr !important;
+    gap: 2.5px !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+.sf-btn-nav-dark {
+    height: 20px !important;
+    font-size: 7.5px !important;
+    font-weight: 600 !important;
+    color: #d1d5db !important;
+    background: #131122 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    width: 100% !important;
+}
+
+.sf-btn-nav-dark:hover {
+    background: #1c1833 !important;
+    color: #ffffff !important;
+}
+
+.sf-btn-nav-purple {
+    height: 20px !important;
+    font-size: 8px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    background: #7c3aed !important;
+    border: 1px solid #8b5cf6 !important;
+    border-radius: 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    cursor: pointer !important;
+    box-shadow: 0 0 6px rgba(124, 58, 237, 0.35) !important;
+    padding: 0 !important;
+    width: 100% !important;
+}
+
+.sf-btn-nav-purple:hover {
+    background: #8b5cf6 !important;
+}
+
+/* --- FOOTER --- */
+.sf-basic-footer {
+    height: 18px !important;
+    min-height: 18px !important;
+    max-height: 18px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background: #08070d !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+    font-size: 7.5px !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.sf-basic-footer-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+.sf-footer-status {
+    display: flex !important;
+    align-items: center !important;
+    gap: 3px !important;
+    color: #9ca3af !important;
+}
+
+.sf-footer-dot {
+    width: 4.5px !important;
+    height: 4.5px !important;
+    border-radius: 50% !important;
+    background: #10b981 !important;
+    display: inline-block !important;
+}
+
+.sf-footer-sep {
+    color: #4b5563 !important;
+}
+
+.sf-footer-edition {
+    color: #a855f7 !important;
+    font-weight: 600 !important;
+}
+
+.sf-footer-env {
+    color: #6b7280 !important;
+}
+
+.sf-basic-footer-link {
+    color: #c084fc !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+}
+
+/* ==========================================================================
+   Comprehensive Responsive Breakpoints (240px to 900px, 300px to 1600px height)
+   ========================================================================== */
+
+/* Narrow Panels (<= 340px) */
+@media (max-width: 340px) {
+    .sf-layer-utils-row-9 {
+        grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
+        gap: 1.5px !important;
+    }
+    .sf-btn-copy-fx span,
+    .sf-btn-paste-fx span {
+        display: none !important;
+    }
+    .sf-btn-copy-fx,
+    .sf-btn-paste-fx {
+        padding: 0 !important;
+        justify-content: center !important;
+    }
+}
+
+/* Compact Panels (<= 290px) */
+@media (max-width: 290px) {
+    .sf-basic-cockpit {
+        padding: 2px 3px !important;
+        gap: 2px !important;
+    }
+    .sf-basic-card {
+        padding: 2px 3px 3px 3px !important;
+    }
+    .sf-top-deck-3col {
+        grid-template-columns: minmax(70px, 1fr) minmax(110px, 1.4fr) !important;
+        gap: 2.5px !important;
+    }
+    .sf-top-deck-3col > .sf-deck-col-stacked:last-child {
+        grid-column: 1 / -1 !important;
+    }
+    .sf-basic-row-equal {
+        grid-template-columns: 1fr !important;
+        gap: 2.5px !important;
+    }
+    .sf-basic-row-motion {
+        grid-template-columns: 1fr !important;
+        gap: 2.5px !important;
+    }
+    .sf-align-brand-signature {
+        display: none !important;
+    }
+    .sf-basic-status-indicator #host-status-text {
+        display: none !important;
+    }
+    .sf-footer-edition,
+    .sf-footer-env,
+    .sf-footer-sep {
+        display: none !important;
+    }
+    .sf-btn-match-transform {
+        font-size: 6.5px !important;
+        letter-spacing: 0.1px !important;
+        padding: 0 1px !important;
+    }
+}
+
+/* Ultra-Compact Panels (<= 260px) */
+@media (max-width: 260px) {
+    .sf-quick-layers-grid-5x2 .sf-b-btn {
+        font-size: 7px !important;
+        padding: 0 1.5px !important;
+        gap: 1.5px !important;
+    }
+    .sf-quick-layers-grid-5x2 .sf-b-btn svg {
+        width: 9px !important;
+        height: 9px !important;
+    }
+    .sf-b-btn {
+        font-size: 7px !important;
+    }
+    .sf-precomp-grid-2x2 .sf-b-btn {
+        font-size: 7px !important;
+        padding: 0 1.5px !important;
+    }
+}
+
+/* Tall Panels (>= 800px height) */
+@media (min-height: 800px) {
+    .sf-basic-cockpit {
+        gap: clamp(3px, 0.7vh, 7px) !important;
+        padding: 5px 6px !important;
+    }
+}
+
+/* Wide Panels (>= 500px width) */
+@media (min-width: 500px) {
+    .sf-basic-cockpit {
+        padding: 4px 8px !important;
+        gap: 4px !important;
+    }
+    .sf-top-deck-3col {
+        gap: 5px !important;
+    }
+    .sf-basic-row-equal {
+        gap: 5px !important;
+    }
+    .sf-basic-row-motion {
+        gap: 5px !important;
+    }
+    .sf-anchor-col-body {
+        align-items: center !important;
+    }
+    .sf-anchor-grid {
+        max-width: 140px !important;
+    }
+    .sf-anchor-center-bar {
+        max-width: 140px !important;
+    }
+}

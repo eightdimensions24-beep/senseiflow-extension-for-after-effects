@@ -1,0 +1,1514 @@
+/**
+ * SenseyFlow Component Library
+ * High-density motion-design cards, buttons, grids, inputs, and modals
+ */
+
+/* ==========================================================================
+   Section Cards (Clean Editor Panels)
+   ========================================================================== */
+.sf-card, .sf-section {
+    background-color: var(--sf-panel);
+    border: 1px solid var(--sf-border);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8px;
+    transition: border-color var(--sf-transition-fast);
+}
+
+.sf-card:focus-within, .sf-section:focus-within {
+    border-color: rgba(123, 77, 255, 0.35);
+}
+
+.sf-card-header, .sf-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 24px;
+    padding: 0 var(--sf-space-sm);
+    background-color: var(--sf-panel-secondary);
+    border-bottom: 1px solid var(--sf-border-subtle);
+}
+
+.sf-card-title, .sf-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--sf-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.sf-card-title svg, .sf-section-title svg {
+    width: 11px;
+    height: 11px;
+    color: var(--sf-purple);
+    opacity: 0.9;
+}
+
+.sf-card-body, .sf-section-body {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* ==========================================================================
+   Buttons (Editor-Style Rectangular with Subtle Radius)
+   ========================================================================== */
+.sf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 6px;
+    font-family: var(--sf-font-family);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--sf-text);
+    background-color: var(--sf-bg-surface-elevated);
+    border: 1px solid var(--sf-border);
+    border-radius: 4px;
+    cursor: pointer;
+    outline: none;
+    white-space: nowrap;
+    user-select: none;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+    transition: background-color var(--sf-transition-fast), border-color var(--sf-transition-fast), color var(--sf-transition-fast);
+}
+
+.sf-btn:hover {
+    background-color: var(--sf-bg-surface-hover);
+    border-color: rgba(123, 77, 255, 0.4);
+    color: #ffffff;
+    transform: none;
+}
+
+.sf-btn:active {
+    background-color: var(--sf-bg-surface-active);
+    transform: none;
+}
+
+.sf-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    border-color: var(--sf-border-subtle);
+    transform: none;
+}
+
+.sf-btn-primary, .sf-btn-purple {
+    background: linear-gradient(180deg, #8153ff 0%, #6836f7 100%);
+    border-color: #7b4dff;
+    color: #ffffff;
+    font-weight: 600;
+    height: 28px;
+    border-radius: 4px;
+}
+
+.sf-btn-primary:hover, .sf-btn-purple:hover {
+    background: linear-gradient(180deg, #9066ff 0%, #7644ff 100%);
+    border-color: #9066ff;
+    box-shadow: 0 0 8px var(--sf-purple-glow);
+    transform: none;
+}
+
+.sf-btn-primary:active, .sf-btn-purple:active {
+    background: #5b2be8;
+    transform: none;
+}
+
+.sf-btn-compact {
+    height: 22px;
+    padding: 0 6px;
+    font-size: 10px;
+}
+
+.sf-btn-icon {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.sf-btn-icon svg {
+    width: 13px;
+    height: 13px;
+}
+
+.sf-btn-group {
+    display: flex;
+    gap: var(--sf-space-xs);
+    width: 100%;
+}
+
+.sf-btn-group > .sf-btn {
+    flex: 1;
+}
+
+.sf-btn-clear {
+    background: transparent;
+    border: none;
+    color: var(--sf-text-muted);
+    font-size: 9px;
+    cursor: pointer;
+    padding: 1px 4px;
+}
+
+.sf-btn-clear:hover {
+    color: var(--sf-purple-hover);
+}
+
+
+
+/* ==========================================================================
+   Anchor Grid (3x3 Motion Alignment Pad)
+   ========================================================================== */
+.sf-anchor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(3, 20px);
+    gap: 3px;
+    padding: 4px;
+    background-color: var(--sf-panel-secondary);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-xs);
+    width: fit-content;
+}
+
+.sf-anchor-btn {
+    width: 20px;
+    height: 20px;
+    background-color: var(--sf-bg-surface);
+    border: 1px solid var(--sf-border-subtle);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: all var(--sf-transition-fast);
+}
+
+.sf-anchor-btn:hover {
+    border-color: var(--sf-purple);
+    background-color: var(--sf-purple-subtle);
+}
+
+.sf-anchor-btn:active {
+    transform: scale(0.92);
+}
+
+.sf-anchor-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: var(--sf-text-muted);
+    transition: background-color var(--sf-transition-fast);
+}
+
+.sf-anchor-btn:hover .sf-anchor-dot {
+    background-color: var(--sf-purple-hover);
+}
+
+/* ==========================================================================
+   Align Grid (2x3 Quick Alignment Grid)
+   ========================================================================== */
+.sf-align-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 22px);
+    grid-template-rows: repeat(2, 22px);
+    gap: 3px;
+    width: fit-content;
+}
+
+.sf-align-grid .sf-btn-icon {
+    width: 22px;
+    height: 22px;
+}
+
+/* ==========================================================================
+   Inputs, Number Fields, and Select Dropdowns
+   ========================================================================== */
+.sf-input-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sf-space-xs);
+    width: 100%;
+}
+
+.sf-input-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--sf-text-secondary);
+    min-width: 60px;
+    white-space: nowrap;
+}
+
+.sf-input {
+    flex: 1;
+    height: 23px;
+    padding: 0 6px;
+    font-family: var(--sf-font-family);
+    font-size: 10.5px;
+    color: var(--sf-text);
+    background-color: var(--sf-bg-input);
+    border: 1px solid var(--sf-border);
+    border-radius: 3px;
+    outline: none;
+    transition: border-color var(--sf-transition-fast), background-color var(--sf-transition-fast);
+}
+
+.sf-input:focus {
+    border-color: var(--sf-purple);
+    background-color: #0b0c13;
+    box-shadow: 0 0 0 1px var(--sf-purple-glow);
+}
+
+.sf-input[type="number"] {
+    font-family: var(--sf-font-mono);
+}
+
+.sf-select {
+    flex: 1;
+    height: 23px;
+    padding: 0 5px;
+    font-family: var(--sf-font-family);
+    font-size: 10.5px;
+    color: var(--sf-text);
+    background-color: var(--sf-bg-input);
+    border: 1px solid var(--sf-border);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color var(--sf-transition-fast);
+}
+
+.sf-select:focus {
+    border-color: var(--sf-purple);
+}
+
+/* ==========================================================================
+   Checkboxes & Toggles
+   ========================================================================== */
+.sf-checkbox-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    color: var(--sf-text-secondary);
+    cursor: pointer;
+    user-select: none;
+}
+
+.sf-checkbox {
+    width: 12px;
+    height: 12px;
+    accent-color: var(--sf-purple);
+    cursor: pointer;
+    margin: 0;
+}
+
+.sf-toggle-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--sf-text);
+    cursor: pointer;
+    padding: 2px 0;
+}
+
+.sf-toggle-wrapper input[type="checkbox"] {
+    width: 12px;
+    height: 12px;
+    accent-color: var(--sf-purple);
+}
+
+.sf-match-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px var(--sf-space-md);
+    padding: var(--sf-space-xs);
+    background-color: var(--sf-panel-secondary);
+    border: 1px solid var(--sf-border-subtle);
+    border-radius: var(--sf-radius-xs);
+}
+
+/* ==========================================================================
+   Range Sliders (Motion Editor Precision Track)
+   ========================================================================== */
+.sf-slider-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sf-space-xs);
+    width: 100%;
+}
+
+.sf-range-slider {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: var(--sf-border);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+.sf-range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sf-purple);
+    border: 1px solid #ffffff;
+    box-shadow: 0 0 4px var(--sf-purple-glow);
+    cursor: pointer;
+    transition: transform 80ms ease, background-color 80ms ease;
+}
+
+.sf-range-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    background: var(--sf-purple-hover);
+}
+
+/* ==========================================================================
+   Code Editor Preview (Expressions)
+   ========================================================================== */
+.sf-code-editor {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-xs);
+    overflow: hidden;
+    background-color: var(--sf-bg-input);
+}
+
+.sf-code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 18px;
+    padding: 0 6px;
+    background-color: var(--sf-panel-secondary);
+    border-bottom: 1px solid var(--sf-border-subtle);
+    font-size: 8.5px;
+    font-family: var(--sf-font-mono);
+    color: var(--sf-text-muted);
+}
+
+.sf-code-textarea {
+    width: 100%;
+    height: 65px;
+    padding: 6px;
+    font-family: var(--sf-font-mono);
+    font-size: 10px;
+    line-height: 1.4;
+    color: #c9cce0;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    resize: vertical;
+    white-space: pre;
+}
+
+/* ==========================================================================
+   Preset Lists
+   ========================================================================== */
+.sf-custom-preset-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 110px;
+    overflow-y: auto;
+}
+
+.sf-preset-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 6px;
+    background-color: var(--sf-panel-secondary);
+    border: 1px solid var(--sf-border-subtle);
+    border-radius: var(--sf-radius-xs);
+    font-size: 10px;
+    transition: background-color var(--sf-transition-fast);
+}
+
+.sf-preset-item:hover {
+    background-color: var(--sf-bg-surface-hover);
+    border-color: var(--sf-purple);
+}
+
+/* ==========================================================================
+   Statistics Counters (Project & Active Comp)
+   ========================================================================== */
+.sf-counter-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--sf-panel-secondary);
+    border: 1px solid var(--sf-border-subtle);
+    border-radius: var(--sf-radius-xs);
+    padding: 4px 2px;
+}
+
+.sf-counter-num {
+    font-family: var(--sf-font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sf-purple-hover);
+    line-height: 1.2;
+}
+
+.sf-counter-title {
+    font-size: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--sf-text-muted);
+    letter-spacing: 0.3px;
+}
+
+/* ==========================================================================
+   Layer Label Colors Swatches (1-16)
+   ========================================================================== */
+.sf-color-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 3px;
+}
+
+.sf-color-swatch {
+    height: 15px;
+    border-radius: 2px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 80ms ease, border-color 80ms ease;
+}
+
+.sf-color-swatch:hover {
+    transform: scale(1.15);
+    z-index: 2;
+}
+
+.sf-color-swatch.active {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 1px var(--sf-purple);
+    transform: scale(1.08);
+}
+
+/* ==========================================================================
+   Snapshots Browser
+   ========================================================================== */
+.sf-snapshot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 120px;
+    overflow-y: auto;
+    background-color: var(--sf-bg-input);
+    border: 1px solid var(--sf-border-subtle);
+    border-radius: var(--sf-radius-xs);
+    padding: 3px;
+}
+
+.sf-snapshot-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 6px;
+    background-color: var(--sf-panel-secondary);
+    border-radius: 2px;
+    font-size: 9.5px;
+}
+
+.sf-snapshot-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sf-snapshot-name {
+    font-weight: 600;
+    color: var(--sf-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sf-snapshot-meta {
+    font-size: 8.5px;
+    color: var(--sf-text-muted);
+}
+
+.sf-snapshot-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.sf-snapshot-delete {
+    background: transparent;
+    border: none;
+    color: var(--sf-text-muted);
+    cursor: pointer;
+    padding: 2px;
+}
+
+.sf-snapshot-delete:hover {
+    color: var(--sf-danger);
+}
+
+/* ==========================================================================
+   Modals (Confirmation Dialog & Settings Drawer)
+   ========================================================================== */
+.sf-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sf-space-md);
+    z-index: 2000;
+    backdrop-filter: blur(2px);
+    animation: sfFadeIn 100ms ease;
+}
+
+.sf-modal-card {
+    background-color: #0c0e16;
+    border: 1px solid var(--sf-border-strong);
+    border-radius: var(--sf-radius-sm);
+    padding: var(--sf-space-md);
+    width: 100%;
+    max-width: 320px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sf-space-sm);
+}
+
+.sf-modal-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.sf-modal-desc {
+    font-size: 10px;
+    color: var(--sf-text-secondary);
+    line-height: 1.4;
+}
+
+/* Light Type Selector Modal */
+.sf-light-selector-card {
+    max-width: 250px;
+    background-color: #111419;
+    border: 1px solid rgba(139, 92, 246, 0.5);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.9), 0 0 16px rgba(139, 92, 246, 0.2);
+}
+
+.sf-light-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: 4px 0;
+}
+
+.sf-light-opt-btn {
+    height: 30px !important;
+    font-size: 9.5px !important;
+    font-weight: 500 !important;
+    gap: 6px !important;
+    justify-content: center !important;
+    border-radius: 4px !important;
+    background: #181b26 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #e2e8f0 !important;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.sf-light-opt-btn svg {
+    width: 13px;
+    height: 13px;
+    color: #a78bfa;
+}
+
+.sf-light-opt-btn:hover {
+    background: #25283a !important;
+    border-color: #8b5cf6 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.35);
+}
+
+.sf-light-opt-btn:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
+#notification-center {
+    position: relative;
+    width: 100%;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    padding: 0 8px;
+    background: transparent;
+    z-index: 50;
+    pointer-events: auto;
+}
+
+#notification-center:empty {
+    display: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sf-toast {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px 8px;
+    margin: 3px 0;
+    background-color: #0f111a;
+    border: 1px solid var(--sf-border);
+    border-left: 3px solid var(--sf-purple);
+    border-radius: var(--sf-radius-xs);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+    font-size: 10px;
+    color: #ffffff;
+    pointer-events: auto;
+    animation: sfSlideUp 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sf-toast-text {
+    flex: 1;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.35;
+    font-size: 10.5px;
+}
+
+.sf-toast-close {
+    background: transparent;
+    border: none;
+    color: var(--sf-text-secondary, #a1a1aa);
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    padding: 0 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: opacity 0.15s ease;
+}
+
+.sf-toast-close:hover {
+    opacity: 1;
+    color: #ffffff;
+}
+
+.sf-toast-success {
+    border-left-color: var(--sf-success);
+}
+
+.sf-toast-warning {
+    border-left-color: var(--sf-warning);
+}
+
+.sf-toast-error {
+    border-left-color: var(--sf-danger);
+}
+
+.sf-toast-info {
+    border-left-color: var(--sf-purple);
+}
+
+@keyframes sfSlideUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Floating Tooltip Portal
+   ========================================================================== */
+#sf-tooltip-portal {
+    position: fixed;
+    z-index: 3000;
+    pointer-events: none;
+    padding: 3px 6px;
+    font-size: 9.5px;
+    color: #ffffff;
+    background-color: var(--sf-bg-tooltip);
+    border: 1px solid var(--sf-border-strong);
+    border-radius: var(--sf-radius-xs);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 80ms ease;
+}
+
+#sf-tooltip-portal.visible {
+    opacity: 1;
+}
+
+/* Diagnostics Output Box (Settings) */
+.sf-diagnostic-output {
+    background-color: #07080c;
+    border: 1px solid var(--sf-border-subtle);
+    border-radius: var(--sf-radius-xs);
+    padding: 6px;
+    font-family: var(--sf-font-mono);
+    font-size: 9px;
+    color: #a4a8bd;
+    max-height: 80px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.sf-env-banner {
+    padding: 3px 6px;
+    border-radius: var(--sf-radius-xs);
+    font-size: 9px;
+    font-weight: 600;
+    background-color: var(--sf-panel-secondary);
+    border: 1px solid var(--sf-border);
+    color: var(--sf-text-secondary);
+}
+
+.sf-env-banner.connected {
+    background-color: var(--sf-success-subtle);
+    border-color: rgba(16, 185, 129, 0.4);
+    color: var(--sf-success);
+}
+
+.sf-env-banner.dev-mode {
+    background-color: var(--sf-purple-subtle);
+    border-color: var(--sf-purple-border);
+    color: var(--sf-purple-hover);
+}
+
+/* ==========================================================================
+   Hand-Drawn Sketch Blueprint Component Styles
+   ========================================================================== */
+
+/* Hand-drawn button -> compact professional button */
+.sf-sketch-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    padding: 0 6px;
+    font-family: var(--sf-font-family);
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--sf-text);
+    background-color: var(--sf-bg-surface-elevated);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-xs);
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    transition: background-color var(--sf-transition-fast), border-color var(--sf-transition-fast), color var(--sf-transition-fast), transform 60ms ease;
+}
+
+.sf-sketch-btn:hover {
+    background-color: var(--sf-bg-surface-hover);
+    border-color: rgba(123, 77, 255, 0.45);
+    color: #ffffff;
+}
+
+.sf-sketch-btn:active {
+    background-color: var(--sf-bg-surface-active);
+    transform: scale(0.98);
+}
+
+.sf-sketch-btn-wide {
+    width: 100%;
+}
+
+.sf-btn-purple-accent {
+    background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 1px 6px rgba(139, 92, 246, 0.35);
+}
+
+.sf-btn-purple-accent:hover {
+    background: linear-gradient(135deg, #9D72FF 0%, #7C3AED 100%);
+    border-color: #A855F7;
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.55);
+}
+
+.sf-btn-nano {
+    height: 18px;
+    padding: 0 5px;
+    font-size: 8.5px;
+}
+
+.sf-btn-compact {
+    height: 20px;
+    padding: 0 5px;
+    font-size: 9.5px;
+}
+
+.sf-btn-danger {
+    color: var(--sf-danger);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.sf-btn-danger:hover {
+    background-color: var(--sf-danger);
+    color: #ffffff;
+}
+
+/* Sketch Inputs & Selects */
+.sf-sketch-input {
+    height: 20px;
+    background-color: var(--sf-bg-input);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-xs);
+    color: var(--sf-text);
+    font-family: var(--sf-font-family);
+    font-size: 9.5px;
+    padding: 0 5px;
+    outline: none;
+    transition: border-color var(--sf-transition-fast);
+}
+
+.sf-sketch-input:focus {
+    border-color: var(--sf-purple);
+    box-shadow: 0 0 4px var(--sf-purple-glow);
+}
+
+.sf-sketch-input-mini {
+    height: 18px;
+    background-color: var(--sf-bg-input);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-xs);
+    color: var(--sf-text);
+    font-family: var(--sf-font-family);
+    font-size: 9px;
+    padding: 0 4px;
+    width: 100%;
+    outline: none;
+}
+
+.sf-sketch-input-mini:focus {
+    border-color: var(--sf-purple);
+}
+
+.sf-sketch-input-nano {
+    height: 16px;
+    width: 28px;
+    background-color: var(--sf-bg-input);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-xs);
+    color: var(--sf-text);
+    font-family: var(--sf-font-mono);
+    font-size: 8.5px;
+    padding: 0 2px;
+    text-align: center;
+    outline: none;
+}
+
+.sf-sketch-input-num {
+    height: 18px;
+    width: 38px;
+    background-color: var(--sf-bg-input);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-xs);
+    color: var(--sf-text);
+    font-family: var(--sf-font-mono);
+    font-size: 8.5px;
+    padding: 0 3px;
+    text-align: center;
+    outline: none;
+}
+
+.sf-sketch-select {
+    height: 20px;
+    background-color: var(--sf-bg-input);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-xs);
+    color: var(--sf-text);
+    font-family: var(--sf-font-family);
+    font-size: 9px;
+    padding: 0 4px;
+    outline: none;
+    cursor: pointer;
+}
+
+.sf-sketch-select:focus {
+    border-color: var(--sf-purple);
+}
+
+.sf-sketch-select-mini {
+    height: 18px;
+    background-color: var(--sf-bg-input);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-xs);
+    color: var(--sf-text);
+    font-family: var(--sf-font-family);
+    font-size: 8.5px;
+    padding: 0 2px;
+    outline: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* Hand-drawn Sliders */
+.sf-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9.5px;
+    margin-bottom: 3px;
+}
+
+.sf-slider-lbl {
+    min-width: 68px;
+    color: var(--sf-text-secondary);
+    font-weight: 500;
+}
+
+.sf-sketch-slider {
+    flex: 1;
+    accent-color: var(--sf-purple);
+    cursor: pointer;
+    height: 12px;
+    margin: 0;
+}
+
+.sf-slider-val {
+    min-width: 26px;
+    text-align: right;
+    font-size: 8.5px;
+    font-family: var(--sf-font-mono);
+    color: var(--sf-purple-light);
+    font-weight: 600;
+}
+
+/* Hand-drawn Checkbox & Option Item */
+.sf-checkbox-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 8.5px;
+    color: var(--sf-text-secondary);
+}
+
+.sf-sketch-checkbox {
+    width: 12px;
+    height: 12px;
+    accent-color: var(--sf-purple);
+    cursor: pointer;
+    margin: 0;
+}
+
+.sf-opt-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+/* Toggle Switch Pill */
+.sf-toggle-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--sf-bg-input);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-xs);
+    padding: 2px 5px;
+    height: 20px;
+}
+
+.sf-toggle-pill {
+    width: 16px;
+    height: 9px;
+    background-color: var(--sf-border-strong);
+    border-radius: 9px;
+    position: relative;
+    transition: background-color var(--sf-transition-fast);
+}
+
+.sf-toggle-pill::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    transition: transform var(--sf-transition-fast);
+}
+
+input:checked + .sf-toggle-pill {
+    background-color: var(--sf-purple);
+}
+
+input:checked + .sf-toggle-pill::after {
+    transform: translateX(7px);
+}
+
+.sf-toggle-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--sf-purple-light);
+}
+
+/* ==========================================================================
+   Section 10 Component System: Modern Reusable Elements
+   ========================================================================== */
+.section-card {
+    background-color: var(--panel, #101218);
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.07));
+    border-radius: var(--radius-card, 12px);
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.section-card:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.primary-button, .sf-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 10px;
+    background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+    border: none;
+    border-radius: var(--radius-control, 6px);
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+    transition: background 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+    outline: none;
+}
+
+.primary-button:hover, .sf-btn-primary:hover {
+    background: linear-gradient(135deg, #9D72FF 0%, #7C3AED 100%);
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.45);
+    transform: translateY(-0.5px);
+}
+
+.primary-button:active, .sf-btn-primary:active {
+    transform: scale(0.97);
+}
+
+.secondary-button, .sf-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 8px;
+    background-color: var(--panel-3, #181B24);
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.07));
+    border-radius: var(--radius-control, 6px);
+    color: var(--text, #F5F5F7);
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+    outline: none;
+}
+
+.secondary-button:hover, .sf-btn-secondary:hover {
+    background-color: #202432;
+    border-color: rgba(139, 92, 246, 0.35);
+    color: #ffffff;
+}
+
+.secondary-button:active, .sf-btn-secondary:active {
+    transform: scale(0.97);
+}
+
+.icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background-color: var(--panel-3, #181B24);
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.07));
+    border-radius: var(--radius-control, 6px);
+    color: var(--secondary, #A1A1AA);
+    cursor: pointer;
+    transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease, transform 130ms ease;
+}
+
+.icon-button:hover {
+    background-color: #222636;
+    border-color: rgba(139, 92, 246, 0.4);
+    color: #ffffff;
+}
+
+.icon-button:active {
+    transform: scale(0.95);
+}
+
+.tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+    padding: 0 10px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--secondary, #A1A1AA);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-control, 6px);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 140ms ease, background-color 140ms ease;
+}
+
+.tab:hover {
+    color: var(--text, #F5F5F7);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.tab.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+    box-shadow: 0 2px 10px rgba(139, 92, 246, 0.35);
+    font-weight: 700;
+}
+
+.text-input, .number-input {
+    height: 22px;
+    background-color: #0c0e14;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.07));
+    border-radius: var(--radius-control, 6px);
+    color: var(--text, #F5F5F7);
+    font-size: 10px;
+    padding: 0 6px;
+    outline: none;
+    transition: border-color 130ms, box-shadow 130ms;
+}
+
+.text-input:focus, .number-input:focus {
+    border-color: var(--accent, #8B5CF6);
+    box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.3);
+}
+
+.number-input {
+    font-family: var(--font-mono);
+}
+
+.toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: var(--secondary, #A1A1AA);
+    cursor: pointer;
+    user-select: none;
+}
+
+.toggle input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 28px;
+    height: 16px;
+    background-color: #1e2230;
+    border-radius: 9999px;
+    position: relative;
+    cursor: pointer;
+    outline: none;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background-color 140ms, border-color 140ms;
+}
+
+.toggle input[type="checkbox"]::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    transition: transform 140ms;
+}
+
+.toggle input[type="checkbox"]:checked {
+    background-color: var(--accent, #8B5CF6);
+    border-color: var(--accent, #8B5CF6);
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+}
+
+.toggle input[type="checkbox"]:checked::after {
+    transform: translateX(12px);
+}
+
+.range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: #181B24;
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+.range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent, #8B5CF6);
+    border: 1px solid #ffffff;
+    box-shadow: 0 0 6px rgba(139, 92, 246, 0.5);
+    cursor: pointer;
+    transition: transform 100ms ease;
+}
+
+.range::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.color-picker {
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+    border-radius: 6px;
+    padding: 0;
+    cursor: pointer;
+    background: transparent;
+    outline: none;
+}
+
+/* ==========================================================================
+   SenseyFlow Modern Compact Toolkit Styles
+   ========================================================================== */
+
+/* Splitter Controls (Mask Splitter & Text Splitter) */
+.sf-split-mode-group {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.07));
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+    width: 100%;
+}
+
+.sf-split-mode-btn {
+    flex: 1;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--secondary, #A1A1AA);
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 120ms ease;
+}
+
+.sf-split-mode-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.sf-split-mode-btn.active {
+    background: var(--accent, #8B5CF6);
+    color: #ffffff;
+    box-shadow: 0 1px 6px rgba(139, 92, 246, 0.35);
+}
+
+.sf-btn-action-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 28px;
+    padding: 0 12px;
+    background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    border: 1px solid rgba(139, 92, 246, 0.5);
+    border-radius: 6px;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 2px 8px rgba(139, 92, 246, 0.25);
+    transition: all 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sf-btn-action-primary:hover {
+    background: linear-gradient(135deg, #9D72FF 0%, #7C3AED 100%);
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.45);
+    transform: translateY(-1px);
+}
+
+.sf-btn-action-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgba(139, 92, 246, 0.2);
+}
+
+.sf-compact-grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+}
+
+.sf-compact-grid-3col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px;
+}
+
+.sf-compact-grid-4col {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+}
+
+.sf-btn-grid-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 25px;
+    padding: 0 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.07));
+    border-radius: 5px;
+    color: var(--text, #F5F5F7);
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    transition: all 120ms ease;
+}
+
+.sf-btn-grid-cell:hover {
+    background: rgba(139, 92, 246, 0.12);
+    border-color: rgba(139, 92, 246, 0.35);
+    color: #ffffff;
+}
+
+.sf-btn-grid-cell:active {
+    transform: scale(0.98);
+}
+
+.sf-btn-grid-cell svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+
+.sf-btn-grid-cell:hover svg {
+    opacity: 1;
+    color: var(--accent, #8B5CF6);
+}
+
+.sf-sub-label {
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted, #71717A);
+    margin-bottom: 3px;
+}
+
+.sf-btn-action-sm {
+    height: 24px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.sf-input-nano-inline {
+    height: 20px;
+    font-size: 9.5px;
+    background: var(--sf-bg-input, #0e0f14);
+    border: 1px solid var(--sf-border, rgba(255,255,255,0.08));
+    border-radius: 3px;
+    color: var(--sf-text, #fff);
+    padding: 0 4px;
+    outline: none;
+}
+
+.sf-input-nano-inline:focus {
+    border-color: var(--sf-purple, #8B5CF6);
+}
+
+.sf-bounce-pill-row {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 4px;
+}
+
+.sf-bounce-pill-row .sf-sketch-btn {
+    flex: 1;
+    height: 22px;
+    font-size: 9.5px;
+    padding: 0 2px;
+}
+
+
+

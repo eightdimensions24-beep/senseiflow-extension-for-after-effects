@@ -1,0 +1,49 @@
+{
+  "name": "senseyflow",
+  "version": "1.0.0",
+  "description": "SenseiFlow 1.0 Free - Professional Adobe After Effects CEP Extension by SenseiTubeAI",
+  "main": "client/index.html",
+  "scripts": {
+    "test": "node scripts/test-transforms.js && node scripts/test-quick-layers.js && node scripts/test-quick-layers-enhanced.js && node scripts/test-precomp.js && node scripts/test-timeline.js && node scripts/test-keyframes.js && node scripts/test-easing.js && node scripts/test-expressions.js && node scripts/test-animation.js && node scripts/test-3d.js && node scripts/test-project.js && node scripts/test-spatial-math.js && node scripts/test-rigging-v1.js && node scripts/test-ui-dom.js && node scripts/validate.js && node scripts/test-final-targeted-fixes.js && node scripts/test-stability-perf.js && node scripts/test-v1-targeted-enhancements.js && node scripts/test-v1-targeted-pass3.js && node scripts/test-responsive-layout.js && node scripts/test-unprecomp-position.js && node scripts/test-solo-button.js && node scripts/test-color-picker.js && node scripts/test-unprecomp-timing.js && node scripts/test-shape-line-and-light-tools.js && node scripts/test-ui-cleanup-update.js && node scripts/test-match-transform.js && node scripts/test-fit-to-comp-and-reliability.js && node scripts/test-advanced-motion-3d-unprecomp.js && node scripts/test-stability-recovery.js && node scripts/test-zxp-signature.js",
+    "test:zxp": "node scripts/test-zxp-signature.js",
+    "test:reliability": "node scripts/test-fit-to-comp-and-reliability.js",
+    "test:match-transform": "node scripts/test-match-transform.js",
+    "test:ui-cleanup": "node scripts/test-ui-cleanup-update.js",
+    "test:shape-light": "node scripts/test-shape-line-and-light-tools.js",
+    "test:responsive": "node scripts/test-responsive-layout.js",
+    "test:rigging": "node scripts/test-rigging-v1.js",
+    "test:spatial": "node scripts/test-spatial-math.js",
+    "test:ui": "node scripts/test-ui-dom.js",
+    "test:math": "node scripts/test-transforms.js",
+    "test:quicklayers": "node scripts/test-quick-layers.js",
+    "test:precomp": "node scripts/test-precomp.js",
+    "test:timeline": "node scripts/test-timeline.js",
+    "test:keyframes": "node scripts/test-keyframes.js",
+    "test:easing": "node scripts/test-easing.js",
+    "test:expressions": "node scripts/test-expressions.js",
+    "test:animation": "node scripts/test-animation.js",
+    "test:3d": "node scripts/test-3d.js",
+    "test:project": "node scripts/test-project.js",
+    "validate": "node scripts/validate.js",
+    "lint:js": "node scripts/validate.js",
+    "build": "node scripts/build-release.js",
+    "package": "node scripts/build-release.js && node scripts/package-artifacts.js",
+    "package:signed": "node scripts/sign-zxp.js",
+    "package:free": "node scripts/sign-zxp.js"
+  },
+  "keywords": [
+    "adobe",
+    "after-effects",
+    "cep",
+    "extension",
+    "motion-design",
+    "senseyflow",
+    "senseitubeai"
+  ],
+  "author": "SenseiTubeAI",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
